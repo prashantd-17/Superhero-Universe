@@ -70,65 +70,52 @@ interface ExploreCard {
   styles: `
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
     }
 
-    @media (min-width: 768px) {
-      .grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.1rem;
-      }
+    .tile { grid-column: span 6; }
+
+    @media (min-width: 800px) {
+      .tile { grid-column: span 3; }
     }
 
-    @media (min-width: 1100px) {
-      .grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
+    @media (max-width: 520px) {
+      .tile { grid-column: 1 / -1; }
     }
 
     .tile {
-      --tile-accent: #38e1ff;
+      --tile-accent: var(--accent);
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 0.8rem;
-      min-height: 190px;
-      padding: 1.1rem 1rem 1.2rem;
+      min-height: 208px;
+      padding: 1.2rem 1.15rem 1.3rem;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      background: rgba(10, 14, 22, 0.55);
+      border-radius: var(--radius);
+      background: var(--panel);
       color: var(--text-0);
       text-decoration: none;
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
     }
 
     .tile::before {
       content: '';
       position: absolute;
-      inset: 0 auto 0 0;
-      width: 2px;
+      inset: 0 0 auto;
+      height: 3px;
       background: var(--tile-accent);
-      opacity: 0.55;
-      transition: opacity 0.25s ease;
     }
 
     .tile:hover,
     .tile:focus-visible {
-      transform: translateY(-4px);
-      border-color: color-mix(in srgb, var(--tile-accent) 45%, transparent);
-      box-shadow: 0 16px 34px -18px color-mix(in srgb, var(--tile-accent) 45%, transparent);
+      border-color: var(--tile-accent);
+      box-shadow: 4px 4px 0 var(--ink);
     }
 
-    .tile:hover::before {
-      opacity: 1;
-    }
-
-    .icon {
-      color: var(--tile-accent);
-      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--tile-accent) 55%, transparent));
-    }
+    .icon { color: var(--tile-accent); }
 
     .body {
       display: flex;
@@ -139,10 +126,9 @@ interface ExploreCard {
 
     .title {
       font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.98rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: -0.025em;
     }
 
     .desc {
@@ -185,7 +171,7 @@ export class ExploreGridComponent {
       title: 'Characters',
       desc: '560+ hero & villain files, searchable.',
       link: '/characters',
-      accent: '#38e1ff',
+      accent: '#c74331',
       icon: 'mask',
     },
     {
@@ -193,7 +179,7 @@ export class ExploreGridComponent {
       title: 'Movies & TV',
       desc: 'The cinematic multiverse, one shelf.',
       link: '/movies',
-      accent: '#ff3d4e',
+      accent: '#b82e2c',
       icon: 'film',
     },
     {
@@ -201,7 +187,7 @@ export class ExploreGridComponent {
       title: 'Comics & Lore',
       desc: 'Story arcs, cosmic entities, timelines.',
       link: '/lore',
-      accent: '#2f7cff',
+      accent: '#22558b',
       icon: 'book',
     },
     {
@@ -209,7 +195,7 @@ export class ExploreGridComponent {
       title: 'Battle Arena',
       desc: 'Pit any two characters. Run the numbers.',
       link: '/battle-arena',
-      accent: '#a855f7',
+      accent: '#655483',
       icon: 'bolt',
     },
     // {

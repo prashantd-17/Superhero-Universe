@@ -30,13 +30,13 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
       text-align: center;
       gap: 0.75rem;
       padding: 3.5rem 1.5rem;
-      border: 1px dashed var(--panel-border);
-      border-radius: 16px;
-      background: rgba(10, 14, 22, 0.4);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
+      background: var(--panel);
     }
 
     .icon {
-      color: rgba(56, 225, 255, 0.5);
+      color: var(--accent);
     }
 
     .title {

@@ -286,12 +286,8 @@ import {
     .archive-stats strong {
       color: var(--text-0);
     }
-    .marvel-count {
-      color: #ff8a97;
-    }
-    .dc-count {
-      color: #8ab8ff;
-    }
+    .marvel-count { color: var(--marvel); }
+    .dc-count { color: var(--dc); }
     .reviewed {
       color: var(--text-2);
       font-size: 0.73rem;
@@ -307,8 +303,8 @@ import {
       align-items: center;
       gap: 0.6rem;
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      background: rgba(148, 163, 184, 0.07);
+      border-radius: var(--radius);
+      background: var(--panel);
       padding: 0.8rem 1rem;
     }
     .search:focus-within {
@@ -370,9 +366,9 @@ import {
     }
     select {
       color: var(--text-0);
-      background: #101521;
+      background: var(--panel);
       border: 1px solid var(--panel-border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       padding: 0.7rem 0.65rem;
       font: inherit;
       font-size: 0.85rem;
@@ -427,9 +423,11 @@ import {
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
     }
+
+    .grid app-movie-card { grid-column: span 6; }
     .pagination {
       display: flex;
       flex-wrap: wrap;
@@ -461,14 +459,10 @@ import {
       max-width: 100ch;
     }
     @media (min-width: 700px) {
-      .grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      .grid app-movie-card { grid-column: span 4; }
     }
     @media (min-width: 1100px) {
-      .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
+      .grid app-movie-card { grid-column: span 3; }
     }
     @media (max-width: 440px) {
       .grid {

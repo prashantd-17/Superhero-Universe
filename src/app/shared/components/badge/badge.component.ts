@@ -22,27 +22,27 @@ export type BadgeVariant =
       display: inline-flex;
       align-items: center;
       gap: 0.35em;
-      padding: 0.28em 0.7em;
-      border-radius: 999px;
+      padding: 0.34em 0.62em;
       border: 1px solid transparent;
+      border-radius: 2px;
       font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
+      font-size: 0.61rem;
+      font-weight: 500;
+      letter-spacing: 0.025em;
+      line-height: 1.15;
       text-transform: uppercase;
-      line-height: 1;
       white-space: nowrap;
     }
 
-    .badge.marvel  { color: #ff6b7a; border-color: rgba(255, 61, 78, 0.4);  background: rgba(255, 61, 78, 0.1); }
-    .badge.dc      { color: #7fb3ff; border-color: rgba(47, 124, 255, 0.4); background: rgba(47, 124, 255, 0.1); }
-    .badge.other   { color: var(--text-1); border-color: var(--panel-border); background: rgba(148, 163, 184, 0.08); }
-    .badge.cosmic  { color: #c4a5ff; border-color: rgba(168, 85, 247, 0.4); background: rgba(168, 85, 247, 0.1); }
-    .badge.hero    { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.08); }
-    .badge.villain { color: #ffb26b; border-color: rgba(255, 122, 41, 0.4);  background: rgba(255, 122, 41, 0.09); }
-    .badge.neutral { color: var(--text-1); border-color: var(--panel-border); background: rgba(148, 163, 184, 0.08); }
-    .badge.accent  { color: var(--accent); border-color: rgba(56, 225, 255, 0.4); background: rgba(56, 225, 255, 0.08); }
-    .badge.outline { color: var(--text-1); border-color: var(--panel-border); }
+    .badge.marvel { color: #8f2521; border-color: #dba6a0; background: #f4e4e1; }
+    .badge.dc { color: #214d7a; border-color: #9bb2ca; background: #e6edf3; }
+    .badge.other { color: var(--text-1); border-color: var(--panel-border); background: var(--bg-2); }
+    .badge.cosmic { color: #51426d; border-color: #b5a8c7; background: #eee9f3; }
+    .badge.hero { color: #215b46; border-color: #a8c8b8; background: #e5efe9; }
+    .badge.villain { color: #81401f; border-color: #d6b6a2; background: #f3e9e1; }
+    .badge.neutral { color: var(--text-1); border-color: var(--panel-border); background: var(--bg-2); }
+    .badge.accent { color: #8e2c20; border-color: #dca59c; background: #f4e4e1; }
+    .badge.outline { color: var(--text-1); border-color: var(--panel-border); background: transparent; }
   `,
 })
 export class BadgeComponent {

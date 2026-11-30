@@ -47,10 +47,9 @@ import { BadgeComponent } from '../badge/badge.component';
     .fact-card {
       position: relative;
       border: 1px solid var(--panel-border);
-      border-radius: 16px;
-      background:
-        radial-gradient(120% 100% at 100% 0%, rgba(56, 225, 255, 0.07), transparent 55%),
-        rgba(10, 14, 22, 0.65);
+      border-radius: var(--radius);
+      border-top: 3px solid var(--accent);
+      background: var(--panel);
       padding: 1.6rem 1.5rem;
       overflow: hidden;
     }
@@ -65,7 +64,6 @@ import { BadgeComponent } from '../badge/badge.component';
     .bolt {
       color: var(--accent);
       display: inline-flex;
-      filter: drop-shadow(0 0 6px rgba(56, 225, 255, 0.6));
     }
 
     .title {

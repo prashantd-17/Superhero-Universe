@@ -95,8 +95,14 @@ import { APP_CONFIG } from '../../../core/config/app-config';
   `,
   styles: `
     .footer {
-      border-top: 1px solid var(--panel-border);
-      background: linear-gradient(180deg, rgba(7, 10, 18, 0.4), rgba(4, 6, 11, 0.9));
+      --text-0: #fffdf8;
+      --text-1: #d3cec2;
+      --text-2: #aaa397;
+      --panel-border: rgba(255, 253, 248, 0.2);
+      --accent: #ef715b;
+      border-top: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--text-0);
       margin-top: var(--section-pad-y, 3rem);
     }
 
@@ -110,10 +116,13 @@ import { APP_CONFIG } from '../../../core/config/app-config';
 
     @media (min-width: 900px) {
       .contact-band {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        grid-template-columns: repeat(12, minmax(0, 1fr));
         align-items: center;
-        gap: 2.5rem;
+        gap: var(--grid-gap);
       }
+
+      .contact-band-copy { grid-column: 1 / span 7; }
+      .contact-band-action { grid-column: 9 / -1; }
     }
 
     .contact-band-copy .kicker { margin-bottom: 0.6rem; }
@@ -155,20 +164,17 @@ import { APP_CONFIG } from '../../../core/config/app-config';
 
     .grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.75rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.75rem var(--grid-gap);
       padding: 2.25rem 0 1.5rem;
     }
 
-    @media (min-width: 640px) {
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (min-width: 1000px) {
-      .grid {
-        grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
-      }
+    .col-brand { grid-column: 1 / -1; }
+    .col:not(.col-brand) { grid-column: span 6; }
+
+    @media (min-width: 900px) {
+      .col-brand,
+      .col:not(.col-brand) { grid-column: span 3; }
     }
 
     .brand {

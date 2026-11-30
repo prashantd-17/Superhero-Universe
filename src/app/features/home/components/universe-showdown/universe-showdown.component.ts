@@ -23,7 +23,6 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
   template: `
     <div class="panels">
       <a class="panel panel-marvel" routerLink="/characters" [queryParams]="{ universe: 'marvel' }" appTrack="showdown_marvel">
-        <span class="panel-glow" aria-hidden="true"></span>
         <span class="panel-kicker">Universe 01</span>
         <span class="panel-name">Marvel</span>
         <span class="panel-count">{{ marvelCount() }}</span>
@@ -34,7 +33,6 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
       <div class="vs" aria-hidden="true">VS</div>
 
       <a class="panel panel-dc" routerLink="/characters" [queryParams]="{ universe: 'dc' }" appTrack="showdown_dc">
-        <span class="panel-glow" aria-hidden="true"></span>
         <span class="panel-kicker">Universe 02</span>
         <span class="panel-name">DC</span>
         <span class="panel-count">{{ dcCount() }}</span>
@@ -45,147 +43,102 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
   `,
   styles: `
     .panels {
-      position: relative;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    @media (min-width: 860px) {
-      .panels {
-        grid-template-columns: 1fr auto 1fr;
-        gap: 1.4rem;
-        align-items: stretch;
-      }
+      gap: 0.65rem;
+      align-items: stretch;
     }
 
     .panel {
       position: relative;
       display: flex;
+      min-height: 270px;
       flex-direction: column;
-      padding: 1.8rem 1.6rem;
-      border-radius: 16px;
-      border: 1px solid var(--panel-border);
-      background: rgba(10, 14, 22, 0.55);
+      padding: clamp(1.35rem, 3vw, 2.2rem);
+      overflow: hidden;
+      border: 1px solid var(--text-0);
+      border-top: 4px solid var(--panel-accent, var(--accent));
+      background: var(--panel);
       color: var(--text-0);
       text-decoration: none;
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: box-shadow 160ms ease, border-color 160ms ease;
     }
+
+    .panel-marvel { --panel-accent: var(--marvel); }
+    .panel-dc { --panel-accent: var(--dc); }
+    .panel-glow { display: none; }
 
     .panel:hover,
     .panel:focus-visible {
-      transform: translateY(-4px);
-    }
-
-    .panel-glow {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.5;
-    }
-
-    .panel-marvel .panel-glow {
-      background: radial-gradient(90% 70% at 0% 0%, rgba(255, 61, 78, 0.22), transparent 60%);
-    }
-
-    .panel-dc .panel-glow {
-      background: radial-gradient(90% 70% at 100% 0%, rgba(47, 124, 255, 0.22), transparent 60%);
-    }
-
-    .panel-marvel:hover {
-      border-color: rgba(255, 61, 78, 0.5);
-      box-shadow: 0 22px 48px -22px rgba(255, 61, 78, 0.45);
-    }
-
-    .panel-dc:hover {
-      border-color: rgba(47, 124, 255, 0.5);
-      box-shadow: 0 22px 48px -22px rgba(47, 124, 255, 0.45);
+      border-color: var(--panel-accent);
+      box-shadow: 5px 5px 0 var(--ink);
     }
 
     .panel-kicker {
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
       color: var(--text-2);
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      text-transform: uppercase;
     }
 
     .panel-name {
+      margin: 0.5rem 0 0.2rem;
+      color: var(--panel-accent);
       font-family: var(--font-display);
-      font-weight: 900;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin: 0.3rem 0 0.2rem;
-    }
-
-    .panel-marvel .panel-name {
-      color: #ff5566;
-      text-shadow: 0 0 30px rgba(255, 61, 78, 0.35);
-    }
-
-    .panel-dc .panel-name {
-      color: #5c9dff;
-      text-shadow: 0 0 30px rgba(47, 124, 255, 0.35);
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      line-height: 0.95;
     }
 
     .panel-count {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.14em;
-      color: var(--text-1);
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
+      color: var(--text-2);
+      font-family: var(--font-ui);
+      font-size: 0.63rem;
+      text-transform: uppercase;
     }
 
     .panel-desc {
+      max-width: 48ch;
+      margin-bottom: 1.25rem;
       color: var(--text-1);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.6;
-      margin-bottom: 1.2rem;
     }
 
     .panel-cta {
       margin-top: auto;
+      color: var(--panel-accent);
       font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
+      font-size: 0.65rem;
       text-transform: uppercase;
     }
 
-    .panel-marvel .panel-cta {
-      color: #ff8a97;
-    }
-
-    .panel-dc .panel-cta {
-      color: #8ab8ff;
-    }
-
     .vs {
-      display: none;
+      display: grid;
+      width: 40px;
+      height: 40px;
       place-items: center;
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      border: 1px solid var(--panel-border);
-      background: rgba(10, 14, 22, 0.8);
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      box-shadow: 0 0 26px rgba(56, 225, 255, 0.2);
+      justify-self: center;
+      margin-block: -0.2rem;
+      z-index: 1;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fffdf8;
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
     }
 
     @media (min-width: 860px) {
-      .vs {
-        display: grid;
-        align-self: center;
+      .panels {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: var(--grid-gap);
       }
+
+      .vs { align-self: center; margin: 0; }
     }
+
   `,
 })
 export class UniverseShowdownComponent {

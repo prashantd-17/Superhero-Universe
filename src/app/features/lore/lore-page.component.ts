@@ -155,20 +155,18 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
 
     .lore-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
     }
 
+    .lore-card { grid-column: 1 / -1; }
+
     @media (min-width: 700px) {
-      .lore-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .lore-card { grid-column: span 6; }
     }
 
     @media (min-width: 1100px) {
-      .lore-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .lore-card { grid-column: span 4; }
     }
 
     .lore-card {
@@ -177,18 +175,19 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
       gap: 0.5rem;
       padding: 1.25rem 1.25rem 1.35rem;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      background: rgba(10, 14, 22, 0.55);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      border-radius: var(--radius);
+      background: var(--panel);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
     }
 
     .lore-card:hover {
-      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 4px 4px 0 var(--ink);
     }
 
-    .lore-card.u-marvel:hover { border-color: rgba(255, 61, 78, 0.45); }
-    .lore-card.u-dc:hover { border-color: rgba(47, 124, 255, 0.45); }
-    .lore-card.u-cosmic:hover { border-color: rgba(168, 85, 247, 0.45); }
+    .lore-card.u-marvel { border-top: 2px solid var(--marvel); }
+    .lore-card.u-dc { border-top: 2px solid var(--dc); }
+    .lore-card.u-cosmic { border-top: 2px solid var(--cosmic); }
 
     .lore-top {
       display: flex;
@@ -233,36 +232,30 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
 
     .cosmic-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
+    }
+
+    .cosmic-card { grid-column: 1 / -1; }
+
+    @media (min-width: 700px) {
+      .cosmic-card { grid-column: span 6; }
     }
 
     @media (min-width: 1000px) {
-      .cosmic-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .cosmic-card { grid-column: span 4; }
     }
 
     .cosmic-card {
-      padding: 1.1rem 1.15rem 1.2rem;
+      padding: 1.2rem 1.25rem 1.3rem;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      background:
-        radial-gradient(120% 100% at 50% 0%, rgba(168, 85, 247, 0.08), transparent 60%),
-        rgba(10, 14, 22, 0.5);
+      border-top: 2px solid var(--cosmic);
+      border-radius: var(--radius);
+      background: var(--panel);
     }
 
-    .cosmic-card.u-marvel {
-      background:
-        radial-gradient(120% 100% at 50% 0%, rgba(255, 61, 78, 0.08), transparent 60%),
-        rgba(10, 14, 22, 0.5);
-    }
-
-    .cosmic-card.u-dc {
-      background:
-        radial-gradient(120% 100% at 50% 0%, rgba(47, 124, 255, 0.08), transparent 60%),
-        rgba(10, 14, 22, 0.5);
-    }
+    .cosmic-card.u-marvel { border-top-color: var(--marvel); }
+    .cosmic-card.u-dc { border-top-color: var(--dc); }
 
     .cosmic-name {
       font-family: var(--font-display);
@@ -285,8 +278,8 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
       margin: 0.2rem 0 1.4rem;
       padding: 0.3rem;
       border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.05);
+      border-radius: var(--radius);
+      background: var(--panel);
     }
 
     .mode-tab {
@@ -296,18 +289,18 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
       color: var(--text-1);
       font-family: var(--font-ui);
       font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
+      font-size: 0.68rem;
+      letter-spacing: 0.025em;
       text-transform: uppercase;
-      padding: 0.5em 1.2em;
-      border-radius: 999px;
+      padding: 0.58em 1em;
+      border-radius: var(--radius);
       cursor: pointer;
       transition: color 0.2s ease, background 0.2s ease;
     }
 
     .mode-tab.active {
-      color: var(--accent);
-      background: rgba(56, 225, 255, 0.1);
+      color: #fffdf8;
+      background: var(--accent);
     }
 
     .tl {
@@ -323,7 +316,7 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
       right: 0;
       top: calc(1.2rem + 1.15rem);
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(56, 225, 255, 0.35) 8%, rgba(56, 225, 255, 0.35) 92%, transparent);
+      background: var(--panel-border);
     }
 
     .tl-nodes {
@@ -355,10 +348,9 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
     .tl-dot {
       width: 10px;
       height: 10px;
-      border-radius: 50%;
-      background: var(--bg-0);
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 12px rgba(56, 225, 255, 0.5);
+      background: var(--accent);
+      border: 2px solid var(--paper-soft);
+      box-shadow: 0 0 0 1px var(--accent);
     }
 
     .tl-card {
@@ -368,8 +360,8 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
       width: 100%;
       padding: 0.9rem 1rem;
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      background: rgba(10, 14, 22, 0.55);
+      border-radius: var(--radius);
+      background: var(--panel);
       text-align: left;
     }
 

@@ -38,33 +38,28 @@ export interface ChipOption<T extends string> {
       appearance: none;
       cursor: pointer;
       border: 1px solid var(--panel-border);
-      background: rgba(148, 163, 184, 0.06);
+      background: var(--panel);
       color: var(--text-1);
       font-family: var(--font-ui);
       font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
+      font-size: 0.68rem;
+      letter-spacing: 0.025em;
       text-transform: uppercase;
-      padding: 0.5em 1.1em;
-      border-radius: 999px;
-      transition:
-        color 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease,
-        box-shadow 0.2s ease;
+      padding: 0.55em 0.95em;
+      border-radius: var(--radius);
+      transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
       min-height: 38px;
     }
 
     .chip:hover {
       color: var(--text-0);
-      border-color: rgba(56, 225, 255, 0.45);
+      border-color: var(--text-0);
     }
 
     .chip.active {
-      color: var(--accent);
-      border-color: rgba(56, 225, 255, 0.55);
-      background: rgba(56, 225, 255, 0.09);
-      box-shadow: 0 0 14px rgba(56, 225, 255, 0.15);
+      color: #fffdf8;
+      border-color: var(--accent);
+      background: var(--accent);
     }
 
     .chip:focus-visible {

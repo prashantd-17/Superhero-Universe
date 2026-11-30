@@ -27,85 +27,77 @@ import { TIMELINE } from '../../../../core/services/lore/lore-data';
   styles: `
     .tl {
       position: relative;
-      padding: 1rem 0 0.5rem;
       overflow-x: auto;
+      padding: 1.15rem 0 0.5rem;
+      border-top: 1px solid var(--line);
       scrollbar-width: thin;
     }
 
     .tl-track {
       position: absolute;
-      left: 0;
+      top: calc(1.15rem + 1.05rem);
       right: 0;
-      top: calc(1rem + 1.05rem);
+      left: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(56, 225, 255, 0.35) 12%, rgba(56, 225, 255, 0.35) 88%, transparent);
+      background: var(--line);
     }
 
     .tl-nodes {
-      list-style: none;
+      display: flex;
+      min-width: max-content;
       margin: 0;
       padding: 0;
-      display: flex;
-      gap: 0;
-      min-width: min-content;
+      list-style: none;
     }
 
     .tl-node {
       position: relative;
       display: flex;
+      min-width: clamp(145px, 15vw, 205px);
       flex-direction: column;
       align-items: center;
-      gap: 0.45rem;
-      min-width: 150px;
-      padding: 0 0.9rem 1.4rem;
+      gap: 0.5rem;
+      padding: 0 0.9rem 1.35rem;
       text-align: center;
     }
 
     .tl-year {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.12em;
       color: var(--accent);
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-variant-numeric: tabular-nums;
     }
 
     .tl-dot {
       width: 9px;
       height: 9px;
-      border-radius: 50%;
-      background: var(--bg-0);
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 10px rgba(56, 225, 255, 0.5);
+      border: 1px solid var(--accent);
+      background: var(--paper-soft);
+      box-shadow: 0 0 0 1px var(--accent);
     }
 
     .tl-title {
-      font-family: var(--font-ui);
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
+      max-width: 18ch;
       color: var(--text-1);
+      font-family: var(--font-body);
+      font-size: 0.83rem;
+      font-weight: 500;
       line-height: 1.35;
-      max-width: 16ch;
     }
 
-    .tl-more {
-      min-width: 140px;
-    }
+    .tl-more { min-width: 150px; }
 
     .tl-more a {
       margin-top: 0.1rem;
       color: var(--accent);
       font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 0.64rem;
       text-decoration: none;
+      text-transform: uppercase;
     }
 
-    .tl-more a:hover {
-      text-decoration: underline;
-    }
+    .tl-more a:hover { text-decoration: underline; }
+
   `,
 })
 export class TimelinePreviewComponent {

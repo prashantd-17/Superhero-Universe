@@ -22,7 +22,7 @@ import { MovieCardComponent } from '../../shared/components/movie-card/movie-car
         >
         <a routerLink="/universes/dc" [attr.aria-current]="universe === 'dc' ? 'page' : null">DC</a>
       </nav>
-      <header>
+      <header class="universe-head">
         <p class="kicker">The Superhero Universe · fan guide</p>
         <h1>{{ name }} characters, movies &amp; TV</h1>
         @if (universe === 'marvel') {
@@ -100,90 +100,177 @@ import { MovieCardComponent } from '../../shared/components/movie-card/movie-car
     </div>
   `,
   styles: `
-    :host {
-      display: block;
-      min-width: 0;
-    }
-    .universe-page {
-      padding-block: 2rem 3rem;
-    }
+    :host { display: block; min-width: 0; }
+
+    .universe-page { padding-block: 1.2rem 4rem; }
+
     .universe-nav {
       display: flex;
-      gap: 0.7rem;
-      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
     }
+
     .universe-nav a {
-      padding: 0.6rem 1.1rem;
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      padding: 0.5rem 0.9rem;
       border: 1px solid var(--panel-border);
-      border-radius: 8px;
-      text-decoration: none;
-    }
-    .universe-nav a[aria-current] {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 4vw, 2.8rem);
-      line-height: 1.25;
-      margin-block: 0.75rem 1rem;
-    }
-    .intro {
-      max-width: 74ch;
       color: var(--text-1);
-      line-height: 1.8;
+      font-family: var(--font-ui);
+      font-size: 0.66rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
     }
+
+    .universe-nav a:hover { border-color: var(--text-0); color: var(--text-0); }
+
+    .universe-nav a[aria-current] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--paper-soft);
+    }
+
+    .universe-head {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--grid-gap);
+      row-gap: 0.7rem;
+      align-items: end;
+      padding-block: clamp(2.5rem, 5vw, 4.5rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .universe-head .kicker { grid-column: 1 / -1; margin-bottom: 0.4rem; }
+
+    h1 {
+      grid-column: 1 / span 7;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(3.3rem, 8vw, 7rem);
+      font-weight: 500;
+      letter-spacing: -0.065em;
+      line-height: 0.9;
+      text-wrap: balance;
+    }
+
+    .intro {
+      grid-column: 8 / -1;
+      align-self: end;
+      max-width: 42ch;
+      color: var(--text-1);
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      line-height: 1.65;
+    }
+
     .counts {
-      margin-top: 1rem;
+      grid-column: 8 / -1;
       color: var(--accent);
-      font-size: 0.85rem;
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
     }
-    section {
-      margin-top: 3rem;
+
+    .universe-page > section {
+      padding-block: clamp(2.3rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
     }
+
     .section-heading {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 0.7rem;
-      align-items: baseline;
-      margin-bottom: 1.2rem;
+      align-items: end;
+      gap: 0.8rem;
+      margin-bottom: 1.3rem;
     }
+
     h2 {
+      margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1;
     }
+
     .section-heading a,
     .guide-note a {
       color: var(--accent);
-      font-size: 0.85rem;
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      text-decoration: none;
+      text-transform: uppercase;
     }
+
+    .section-heading a:hover,
+    .guide-note a:hover { text-decoration: underline; }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
     }
+
+    .character-grid app-character-card,
+    .grid app-movie-card { grid-column: span 6; }
+
     .guide-note {
-      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--grid-gap);
+      row-gap: 0.75rem;
+      padding: clamp(1.25rem, 3vw, 2.2rem);
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      line-height: 1.8;
+      border-left: 4px solid var(--accent);
+      background: var(--bg-1);
     }
+
+    .guide-note h2 { grid-column: 1 / span 4; font-size: clamp(1.5rem, 2.7vw, 2.2rem); }
+
+    .guide-note p,
+    .guide-note a { grid-column: 6 / -1; }
+
     .guide-note p {
-      margin-block: 0.8rem;
+      max-width: 76ch;
       color: var(--text-1);
-      max-width: 85ch;
+      font-size: 0.88rem;
+      line-height: 1.7;
     }
-    @media (min-width: 900px) {
-      .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
+
+    .guide-note a { margin-top: 0.35rem; }
+
+    @media (min-width: 700px) {
+      .character-grid app-character-card,
+      .grid app-movie-card { grid-column: span 4; }
     }
-    @media (max-width: 440px) {
-      .grid {
-        gap: 0.65rem;
-      }
+
+    @media (min-width: 1100px) {
+      .character-grid app-character-card,
+      .grid app-movie-card { grid-column: span 3; }
     }
+
+    @media (max-width: 760px) {
+      .universe-head h1,
+      .universe-head .intro,
+      .universe-head .counts { grid-column: 1 / -1; }
+      .universe-head .intro { margin-top: 0.5rem; }
+      .guide-note h2,
+      .guide-note p,
+      .guide-note a { grid-column: 1 / -1; }
+      .guide-note h2 { margin-bottom: 0.25rem; }
+    }
+
+    @media (max-width: 520px) {
+      .character-grid app-character-card,
+      .grid app-movie-card { grid-column: 1 / -1; }
+      .section-heading { align-items: flex-start; }
+    }
+
   `,
 })
 export class UniversePageComponent {

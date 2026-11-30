@@ -47,25 +47,23 @@ export const WHATSAPP_DEFAULT_MESSAGE =
       width: 58px;
       height: 58px;
       place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.46);
+      border: 1px solid var(--ink);
       border-radius: 50%;
       background: #25d366;
       color: #fff;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), 0 0 18px rgba(37, 211, 102, 0.25);
+      box-shadow: 4px 4px 0 var(--ink);
       text-decoration: none;
-      animation: whatsapp-float 3.4s ease-in-out infinite;
-      translate: 0 0;
-      transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+      transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
     }
 
     .whatsapp-fab:hover {
-      transform: scale(1.05);
-      filter: brightness(1.08);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 22px rgba(37, 211, 102, 0.4);
+      transform: translate(-2px, -2px);
+      filter: brightness(1.05);
+      box-shadow: 6px 6px 0 var(--ink);
     }
 
     .whatsapp-fab:focus-visible {
-      outline: 3px solid #d7ffe6;
+      outline: 3px solid var(--accent);
       outline-offset: 4px;
     }
 
@@ -76,12 +74,12 @@ export const WHATSAPP_DEFAULT_MESSAGE =
       top: 50%;
       right: calc(100% + 0.7rem);
       padding: 0.52rem 0.72rem;
-      border: 1px solid rgba(108, 230, 179, 0.3);
-      border-radius: 9px;
-      background: rgba(7, 13, 18, 0.96);
-      color: #eafff1;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      font: 700 0.8rem/1.2 var(--font-ui);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--paper-soft);
+      box-shadow: 3px 3px 0 var(--accent);
+      font: 500 0.7rem/1.2 var(--font-ui);
       letter-spacing: 0.03em;
       white-space: nowrap;
       opacity: 0;
@@ -111,15 +109,11 @@ export const WHATSAPP_DEFAULT_MESSAGE =
       .whatsapp-icon { width: 28px; height: 32px; }
     }
 
-    @keyframes whatsapp-float {
-      0%, 100% { translate: 0 0; }
-      50% { translate: 0 -4px; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .whatsapp-fab { animation: none; transition: none; }
+      .whatsapp-fab,
       .whatsapp-tooltip { transition: none; }
     }
+
   `,
 })
 export class FloatingWhatsAppComponent {

@@ -51,20 +51,18 @@ import { ImageTone, SmartImageComponent } from '../smart-image/smart-image.compo
       display: block;
       height: 100%;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       overflow: hidden;
-      background: rgba(10, 14, 22, 0.6);
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+      background: var(--panel);
+      color: var(--text-0);
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
     }
 
     .card:hover,
     .card:focus-visible {
-      transform: translateY(-5px);
-      border-color: var(--card-accent, rgba(56, 225, 255, 0.4));
-      box-shadow: 0 18px 40px -18px var(--card-glow, rgba(56, 225, 255, 0.45));
+      border-color: var(--card-accent, var(--accent));
+      box-shadow: 4px 4px 0 var(--ink);
     }
 
     .card:focus-visible {
@@ -72,23 +70,14 @@ import { ImageTone, SmartImageComponent } from '../smart-image/smart-image.compo
       outline-offset: 2px;
     }
 
-    :host(.u-marvel) .card:hover,
-    :host(.u-marvel) .card:focus-visible {
-      --card-accent: rgba(255, 61, 78, 0.5);
-      --card-glow: rgba(255, 61, 78, 0.4);
-    }
+    .card.u-marvel:hover,
+    .card.u-marvel:focus-visible { --card-accent: var(--marvel); }
 
-    :host(.u-dc) .card:hover,
-    :host(.u-dc) .card:focus-visible {
-      --card-accent: rgba(47, 124, 255, 0.5);
-      --card-glow: rgba(47, 124, 255, 0.4);
-    }
+    .card.u-dc:hover,
+    .card.u-dc:focus-visible { --card-accent: var(--dc); }
 
-    :host(.u-other) .card:hover,
-    :host(.u-other) .card:focus-visible {
-      --card-accent: rgba(148, 163, 184, 0.45);
-      --card-glow: rgba(148, 163, 184, 0.25);
-    }
+    .card.u-other:hover,
+    .card.u-other:focus-visible { --card-accent: var(--text-2); }
 
     .media {
       position: relative;
@@ -134,15 +123,15 @@ import { ImageTone, SmartImageComponent } from '../smart-image/smart-image.compo
     }
 
     .body {
-      padding: 0.85rem 0.95rem 1rem;
+      padding: 0.9rem 1rem 1.05rem;
+      border-top: 1px solid var(--panel-border);
     }
 
     .name {
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 1.12rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.025em;
       line-height: 1.2;
       margin: 0 0 0.5rem;
       white-space: nowrap;
