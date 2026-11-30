@@ -84,11 +84,11 @@ Key decisions:
 The `/contact` page uses the existing endpoint in
 `src/app/core/config/app-config.ts` (`defaultAppConfig.contactEmailEndpoint`).
 The frontend preserves the legacy three-field JSON shape — `name`, `email`, and
-`message`. Enquiry type, subject, optional company / brand name, and the visitor's
-message are composed into the `message` value; no unverified top-level fields
-are sent. The page also exposes the previously public contact email and the
-configured Instagram profile as direct alternatives. No mail server, provider
-SDK, database, or new backend is included in this repository.
+`message`. Enquiry type, an optional subject, optional company / brand name,
+and the visitor's message are composed into the `message` value; no unverified
+top-level fields are sent. The page also exposes the previously public contact
+email and the configured Instagram profile as direct alternatives. No mail
+server, provider SDK, database, or new backend is included in this repository.
 
 The browser sends JSON as `text/plain;charset=UTF-8` through Angular's
 fetch-backed `HttpClient` so it can inspect an HTTP response. The client allows

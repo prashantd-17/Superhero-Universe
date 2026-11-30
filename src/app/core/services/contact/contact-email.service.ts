@@ -23,12 +23,13 @@ export class ContactEmailService {
     this.assertEndpointConfigured();
 
     const company = data.company?.trim();
+    const subject = data.subject.trim();
     const legacyPayload = {
       name: data.name.trim(),
       email: data.email.trim(),
       message: [
         `Enquiry type: ${data.enquiryType}`,
-        `Subject: ${data.subject.trim()}`,
+        ...(subject ? [`Subject: ${subject}`] : []),
         ...(company ? [`Company / Brand Name: ${company}`] : []),
         '',
         data.message,
