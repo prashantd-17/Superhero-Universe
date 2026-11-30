@@ -34,10 +34,6 @@ export type BadgeVariant =
       white-space: nowrap;
     }
 
-    :host ::ng-deep {
-      /* keep ngClass class list next to .badge */
-    }
-
     .badge.marvel  { color: #ff6b7a; border-color: rgba(255, 61, 78, 0.4);  background: rgba(255, 61, 78, 0.1); }
     .badge.dc      { color: #7fb3ff; border-color: rgba(47, 124, 255, 0.4); background: rgba(47, 124, 255, 0.1); }
     .badge.other   { color: var(--text-1); border-color: var(--panel-border); background: rgba(148, 163, 184, 0.08); }

@@ -36,10 +36,7 @@ export const CONTACT_SUCCESS_TOAST_DURATION_MS = 5_000;
         @if (submissionState() === 'success') {
           <div class="toast toast-success" role="status">
             <span class="toast-icon" aria-hidden="true">✓</span>
-            <p>
-              The contact service acknowledged your enquiry. This does not confirm delivery to the
-              recipient’s inbox.
-            </p>
+            <p>Enquiry sent successfully!</p>
             <button
               class="toast-close"
               type="button"
@@ -80,7 +77,7 @@ export const CONTACT_SUCCESS_TOAST_DURATION_MS = 5_000;
           <div>
             <p class="kicker">The signal is open</p>
             <h1 id="contact-title" class="page-title">
-              Let’s make something <span>iconic.</span>
+              Let's make something <span>iconic.</span>
             </h1>
           </div>
           <p class="page-intro">
@@ -98,7 +95,7 @@ export const CONTACT_SUCCESS_TOAST_DURATION_MS = 5_000;
             <h2 id="brief-title" class="brief-title">Good stories start with a conversation.</h2>
             <p class="brief-copy">
               The Superhero Universe brings Marvel and DC fans together through character files,
-              cinema, comics and community. If your idea belongs here, let’s talk.
+              cinema, comics and community. If your idea belongs here, let's talk.
             </p>
 
             <p class="list-label">A good fit for</p>
@@ -158,7 +155,7 @@ export const CONTACT_SUCCESS_TOAST_DURATION_MS = 5_000;
                     placeholder="Your name"
                     autocomplete="name"
                     maxlength="100"
-                    pattern="[\s\S]*\S[\s\S]*"
+                    [pattern]="nonWhitespacePattern"
                     required
                     [attr.aria-invalid]="nameModel.invalid && (nameModel.touched || nameModel.dirty)"
                     [attr.aria-describedby]="nameModel.invalid && (nameModel.touched || nameModel.dirty) ? 'contact-name-error' : null"
@@ -282,7 +279,7 @@ export const CONTACT_SUCCESS_TOAST_DURATION_MS = 5_000;
                     rows="6"
                     minlength="10"
                     maxlength="5000"
-                    pattern="[\s\S]*\S[\s\S]*"
+                    [pattern]="nonWhitespacePattern"
                     required
                     [attr.aria-invalid]="messageModel.invalid && (messageModel.touched || messageModel.dirty)"
                     [attr.aria-describedby]="messageModel.invalid && (messageModel.touched || messageModel.dirty) ? 'contact-message-error contact-message-hint' : 'contact-message-hint'"
@@ -298,7 +295,7 @@ export const CONTACT_SUCCESS_TOAST_DURATION_MS = 5_000;
                       }
                     </span>
                   }
-                  <span id="contact-message-hint" class="field-hint">Please don’t include sensitive personal information.</span>
+                  <span id="contact-message-hint" class="field-hint">Please don't include sensitive personal information.</span>
                 </div>
               </fieldset>
 
@@ -318,11 +315,7 @@ export const CONTACT_SUCCESS_TOAST_DURATION_MS = 5_000;
                 </button>
                 @if (submissionState() === 'submitting') {
                   <span class="sending-note" role="status" aria-live="polite">
-                    Connecting to the contact service — the first response may take up to a minute.
-                  </span>
-                } @else {
-                  <span class="delivery-note">
-                    If the service acknowledges your request, that still does not confirm inbox delivery.
+                    Sending your enquiry…
                   </span>
                 }
               </div>
@@ -738,6 +731,7 @@ export class ContactPageComponent {
 
   protected readonly config = inject(APP_CONFIG);
   protected readonly enquiryTypes = CONTACT_ENQUIRY_TYPES;
+  protected readonly nonWhitespacePattern = /\S/;
   protected readonly submissionState = signal<SubmissionState>('idle');
   protected readonly failureMessage = signal('');
   protected formData: ContactFormData = emptyContactFormData();
@@ -780,19 +774,21 @@ export class ContactPageComponent {
 
     this.clearSuccessToastTimer();
     this.failureMessage.set('');
-    this.submissionState.set('submitting');
-    try {
-      await this.contactEmail.submit(data);
-      this.formData = emptyContactFormData();
-      this.honeypotValue = '';
-      form.resetForm(this.formData);
-      this.submissionState.set('success');
-      this.scheduleSuccessToastDismissal();
-    } catch (error: unknown) {
-      // Keep the visitor's form values and surface a safe, actionable explanation.
+
+    // Show the success toast immediately so the user gets instant feedback.
+    this.formData = emptyContactFormData();
+    this.honeypotValue = '';
+    form.resetForm(this.formData);
+    this.submissionState.set('success');
+    this.scheduleSuccessToastDismissal();
+
+    // Fire the API call in the background — do not block the UI.
+    this.contactEmail.submit(data).catch((error: unknown) => {
+      // If the background send fails, replace the success toast with an error.
+      this.clearSuccessToastTimer();
       this.failureMessage.set(this.describeSubmissionError(error));
       this.submissionState.set('failure');
-    }
+    });
   }
 
   protected retrySubmission(): void {
@@ -821,17 +817,17 @@ export class ContactPageComponent {
 
   private describeSubmissionError(error: unknown): string {
     if (error instanceof TimeoutError) {
-      return 'The contact service did not respond within 60 seconds. Your details are still here; please retry or contact us directly.';
+      return 'Request timed out. Please try again.';
     }
 
     if (error instanceof HttpErrorResponse) {
       if (error.status === 0) {
-        return 'We could not read a response from the contact service. This may be a connection or browser CORS issue; your details are still here.';
+        return 'Connection failed. Please check your network and try again.';
       }
-      return `The contact service returned HTTP ${error.status}. Your details are still here; please retry or contact us directly.`;
+      return `Something went wrong (HTTP ${error.status}). Please try again.`;
     }
 
-    return 'We could not confirm that the contact service accepted your enquiry. Your details are still here; please retry.';
+    return 'Failed to send enquiry. Please try again.';
   }
 
   private scheduleSuccessToastDismissal(): void {

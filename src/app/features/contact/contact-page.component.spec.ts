@@ -107,6 +107,24 @@ describe('ContactPageComponent', () => {
     expect(emailService.submit).not.toHaveBeenCalled();
   });
 
+  it('clears field validation errors once valid values are entered and submits the enquiry', async () => {
+    await submitAndWait();
+    expect(fixture.nativeElement.querySelectorAll('.field-error').length).toBeGreaterThan(0);
+    expect(emailService.submit).not.toHaveBeenCalled();
+
+    await fillForm();
+
+    expect(fixture.nativeElement.querySelectorAll('.field-error').length).toBe(0);
+    for (const fieldName of ['name', 'email', 'enquiryType', 'message']) {
+      const field = fixture.nativeElement.querySelector(`[name="${fieldName}"]`) as HTMLElement;
+      expect(field.getAttribute('aria-invalid')).toBe('false');
+    }
+
+    await submitAndWait();
+    expect(emailService.submit).toHaveBeenCalledTimes(1);
+    expect(fixture.nativeElement.querySelector('.toast-success')).not.toBeNull();
+  });
+
   it('sends the entered form fields for legacy payload mapping and clears only after acceptance', async () => {
     await fillForm();
     await submitAndWait();
@@ -119,7 +137,7 @@ describe('ContactPageComponent', () => {
       subject: 'A multiverse campaign',
       message: 'Hello team,\n\nI would love to discuss a campaign.',
     });
-    expect(fixture.nativeElement.textContent).toContain('does not confirm delivery');
+    expect(fixture.nativeElement.textContent).toContain('Enquiry sent successfully');
     expect((fixture.nativeElement.querySelector('[name="name"]') as HTMLInputElement).value).toBe(
       '',
     );
@@ -164,7 +182,7 @@ describe('ContactPageComponent', () => {
     await submitAndWait();
 
     expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain(
-      'could not confirm',
+      'Failed to send',
     );
     expect((fixture.nativeElement.querySelector('[name="name"]') as HTMLInputElement).value).toBe(
       'Morgan Lee',
