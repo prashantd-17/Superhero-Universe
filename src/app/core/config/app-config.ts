@@ -24,6 +24,8 @@ export interface AppConfig {
      */
     snapshotUrl: string;
   };
+  /** Public contact address used only for the visitor's mailto alternative. */
+  contactEmailAddress: string;
   /** Public, externally hosted contact endpoint. Its recipient is configured server-side. */
   contactEmailEndpoint: string;
   ads: AdConfig;
@@ -44,6 +46,8 @@ export const defaultAppConfig: AppConfig = {
     url: 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json',
     snapshotUrl: '/assets/data/akabab-snapshot.json',
   },
+  // Public contact address; this was previously used as the public FormSubmit recipient.
+  contactEmailAddress: 'dprash77@gmail.com',
   // Public service URL only; never put recipient credentials or email passwords here.
   contactEmailEndpoint: 'https://thumbnail-backend-g1bn.onrender.com/send-email',
   ads: {

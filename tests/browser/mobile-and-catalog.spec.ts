@@ -48,6 +48,38 @@ for (const width of [320, 360, 390, 768, 1024, 1280]) {
   });
 }
 
+test('contact validation and floating success toast fit a narrow mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.route('https://thumbnail-backend-g1bn.onrender.com/send-email', (route) =>
+    route.fulfill({
+      status: 202,
+      headers: { 'access-control-allow-origin': '*' },
+      contentType: 'text/plain',
+      body: 'accepted',
+    }),
+  );
+  await page.goto('/contact', { waitUntil: 'networkidle' });
+
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.locator('#contact-name')).toBeFocused();
+  await expect(page.locator('#contact-name-error')).toBeVisible();
+
+  await page.getByLabel('Full name').fill('Morgan Lee');
+  await page.getByLabel('Email address').fill('morgan@example.com');
+  await page.getByLabel('Enquiry type').selectOption({ label: 'Brand Collaboration' });
+  await page.getByLabel('Subject').fill('A mobile collaboration');
+  await page.getByLabel('Message').fill('Please tell me more about a campaign.');
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+
+  const toast = page.locator('.toast-region');
+  await expect(toast).toContainText('does not confirm delivery');
+  const box = await toast.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
 test('mobile menu fits, traps keyboard focus, closes with Escape and returns focus', async ({
   page,
 }) => {

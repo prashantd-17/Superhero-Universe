@@ -1,7 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, flushMicrotasks, tick } from '@angular/core/testing';
+import { APP_CONFIG, defaultAppConfig } from '../../core/config/app-config';
 import { ContactEmailService } from '../../core/services/contact/contact-email.service';
 import { SeoService } from '../../core/services/seo/seo.service';
-import { ContactPageComponent } from './contact-page.component';
+import { CONTACT_SUCCESS_TOAST_DURATION_MS, ContactPageComponent } from './contact-page.component';
 
 describe('ContactPageComponent', () => {
   let fixture: ComponentFixture<ContactPageComponent>;
@@ -14,6 +15,7 @@ describe('ContactPageComponent', () => {
     TestBed.configureTestingModule({
       imports: [ContactPageComponent],
       providers: [
+        { provide: APP_CONFIG, useValue: defaultAppConfig },
         { provide: ContactEmailService, useValue: emailService },
         { provide: SeoService, useValue: { apply: jasmine.createSpy('apply') } },
       ],
@@ -24,15 +26,7 @@ describe('ContactPageComponent', () => {
     fixture.detectChanges();
   });
 
-  async function fillForm(): Promise<void> {
-    const values: Record<string, string> = {
-      name: 'Morgan Lee',
-      email: 'morgan@example.com',
-      enquiryType: 'Brand Collaboration',
-      subject: 'A multiverse campaign',
-      message: 'Hello team,\n\nI would love to discuss a campaign.',
-    };
-
+  function setFormValues(values: Record<string, string>): void {
     for (const [name, value] of Object.entries(values)) {
       const field = fixture.nativeElement.querySelector(`[name="${name}"]`) as
         | HTMLInputElement
@@ -41,72 +35,169 @@ describe('ContactPageComponent', () => {
       field.value = value;
       field.dispatchEvent(new Event(name === 'enquiryType' ? 'change' : 'input', { bubbles: true }));
     }
+  }
+
+  function fillFormSync(): void {
+    setFormValues({
+      name: 'Morgan Lee',
+      email: 'morgan@example.com',
+      company: 'Stark Industries',
+      enquiryType: 'Brand Collaboration',
+      subject: 'A multiverse campaign',
+      message: 'Hello team,\n\nI would love to discuss a campaign.',
+    });
+    fixture.detectChanges();
+  }
+
+  async function fillForm(): Promise<void> {
+    fillFormSync();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  async function submitAndWait(): Promise<void> {
+    (fixture.nativeElement.querySelector('.submit-button') as HTMLButtonElement).click();
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
   }
 
-  it('keeps submit disabled until all required fields, including a valid email, are supplied', async () => {
+  it('allows invalid submits, shows field errors, marks controls touched, and focuses the first invalid field', async () => {
     const button = fixture.nativeElement.querySelector('.submit-button') as HTMLButtonElement;
-    expect(button.disabled).toBeTrue();
+    const name = fixture.nativeElement.querySelector('[name="name"]') as HTMLInputElement;
 
-    await fillForm();
     expect(button.disabled).toBeFalse();
-
-    const email = fixture.nativeElement.querySelector('[name="email"]') as HTMLInputElement;
-    email.value = 'not-an-email';
-    email.dispatchEvent(new Event('input', { bubbles: true }));
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-
-    expect(button.disabled).toBeTrue();
-    expect(emailService.submit).not.toHaveBeenCalled();
-  });
-
-  it('sends all enquiry details and only clears the form after acceptance', async () => {
-    await fillForm();
-    const button = fixture.nativeElement.querySelector('.submit-button') as HTMLButtonElement;
     button.click();
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(emailService.submit).toHaveBeenCalledOnceWith({
-      name: 'Morgan Lee',
-      email: 'morgan@example.com',
-      enquiryType: 'Brand Collaboration',
-      subject: 'A multiverse campaign',
-      message: 'Hello team,\n\nI would love to discuss a campaign.',
-    });
-    expect(fixture.nativeElement.textContent).toContain(
-      'Your message has been submitted successfully!',
-    );
-    expect((fixture.nativeElement.querySelector('[name="name"]') as HTMLInputElement).value).toBe(
-      '',
-    );
-    expect((fixture.nativeElement.querySelector('[name="message"]') as HTMLTextAreaElement).value).toBe(
-      '',
-    );
+    expect(name.getAttribute('aria-invalid')).toBe('true');
+    expect(fixture.nativeElement.querySelector('#contact-name-error')).not.toBeNull();
+    expect(document.activeElement).toBe(name);
+    expect(emailService.submit).not.toHaveBeenCalled();
   });
 
-  it('preserves entered details and allows retry after service failure', async () => {
-    emailService.submit.and.returnValue(Promise.reject(new Error('service unavailable')));
-    await fillForm();
-
-    (fixture.nativeElement.querySelector('.submit-button') as HTMLButtonElement).click();
+  it('rejects whitespace-only text, malformed email, short text, and overlong optional company values', async () => {
+    setFormValues({
+      name: '   ',
+      email: 'not an email',
+      company: 'x'.repeat(121),
+      enquiryType: 'Brand Collaboration',
+      subject: 'ab',
+      message: 'short',
+    });
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('couldn’t confirm');
+    const button = fixture.nativeElement.querySelector('.submit-button') as HTMLButtonElement;
+    expect(button.disabled).toBeFalse();
+    button.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('not just spaces');
+    expect(text).toContain('valid email address');
+    expect(text).toContain('120 characters or fewer');
+    expect(text).toContain('Subject must be at least 3 characters');
+    expect(text).toContain('Message must be at least 10 characters');
+    expect(emailService.submit).not.toHaveBeenCalled();
+  });
+
+  it('sends the entered form fields for legacy payload mapping and clears only after acceptance', async () => {
+    await fillForm();
+    await submitAndWait();
+
+    expect(emailService.submit).toHaveBeenCalledOnceWith({
+      name: 'Morgan Lee',
+      email: 'morgan@example.com',
+      company: 'Stark Industries',
+      enquiryType: 'Brand Collaboration',
+      subject: 'A multiverse campaign',
+      message: 'Hello team,\n\nI would love to discuss a campaign.',
+    });
+    expect(fixture.nativeElement.textContent).toContain('does not confirm delivery');
+    expect((fixture.nativeElement.querySelector('[name="name"]') as HTMLInputElement).value).toBe(
+      '',
+    );
+    expect((fixture.nativeElement.querySelector('[name="company"]') as HTMLInputElement).value).toBe(
+      '',
+    );
+    expect((fixture.nativeElement.querySelector('[name="message"]') as HTMLTextAreaElement).value).toBe(
+      '',
+    );
+    expect(fixture.nativeElement.querySelector('a[href^="mailto:"]')?.getAttribute('href')).toBe(
+      `mailto:${defaultAppConfig.contactEmailAddress}`,
+    );
+    expect(fixture.nativeElement.querySelector(`a[href="${defaultAppConfig.brand.instagramUrl}"]`)).not.toBeNull();
+  });
+
+  it('preserves entered values on failure and lets the visitor retry from the error toast', async () => {
+    emailService.submit.and.returnValues(
+      Promise.reject(new Error('service unavailable')),
+      Promise.resolve(),
+    );
+    await fillForm();
+    await submitAndWait();
+
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain(
+      'could not confirm',
+    );
     expect((fixture.nativeElement.querySelector('[name="name"]') as HTMLInputElement).value).toBe(
       'Morgan Lee',
+    );
+    expect((fixture.nativeElement.querySelector('[name="company"]') as HTMLInputElement).value).toBe(
+      'Stark Industries',
     );
     expect((fixture.nativeElement.querySelector('[name="message"]') as HTMLTextAreaElement).value).toBe(
       'Hello team,\n\nI would love to discuss a campaign.',
     );
+
+    (fixture.nativeElement.querySelector('.toast-retry') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(emailService.submit).toHaveBeenCalledTimes(2);
+    expect(fixture.nativeElement.querySelector('.toast-success')).not.toBeNull();
   });
+
+  it('allows closing a toast without clearing entered data', async () => {
+    emailService.submit.and.returnValue(Promise.reject(new Error('service unavailable')));
+    await fillForm();
+    await submitAndWait();
+
+    (fixture.nativeElement.querySelector('.toast-close') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.toast-region')).toBeNull();
+    expect((fixture.nativeElement.querySelector('[name="name"]') as HTMLInputElement).value).toBe(
+      'Morgan Lee',
+    );
+  });
+
+  it('dismisses the success toast after five seconds', fakeAsync(() => {
+    fillFormSync();
+    flushMicrotasks();
+    fixture.detectChanges();
+
+    (fixture.nativeElement.querySelector('.submit-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    flushMicrotasks();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.toast-success')).not.toBeNull();
+
+    tick(CONTACT_SUCCESS_TOAST_DURATION_MS - 1);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.toast-success')).not.toBeNull();
+
+    tick(1);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.toast-region')).toBeNull();
+  }));
 
   it('blocks duplicate submissions while a request is in flight', async () => {
     let finishRequest: (() => void) | undefined;
@@ -130,5 +221,22 @@ describe('ContactPageComponent', () => {
     finishRequest?.();
     await fixture.whenStable();
     fixture.detectChanges();
+  });
+
+  it('silently ignores a form with the hidden honeypot filled', async () => {
+    await fillForm();
+    const honeypot = fixture.nativeElement.querySelector('[name="website"]') as HTMLInputElement;
+    honeypot.value = 'automated submission';
+    honeypot.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    await submitAndWait();
+
+    expect(emailService.submit).not.toHaveBeenCalled();
+    expect((fixture.nativeElement.querySelector('[name="name"]') as HTMLInputElement).value).toBe(
+      'Morgan Lee',
+    );
   });
 });

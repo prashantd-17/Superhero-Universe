@@ -4,17 +4,15 @@ import { firstValueFrom, map, timeout } from 'rxjs';
 import { APP_CONFIG } from '../../config/app-config';
 import { ContactFormData } from '../../models/contact';
 
-/** The browser must not leave a submission spinner running indefinitely. */
-export const CONTACT_SUBMISSION_TIMEOUT_MS = 15_000;
+/** Allow Render's sleeping instance time to wake before the form asks the visitor to retry. */
+export const CONTACT_SUBMISSION_TIMEOUT_MS = 60_000;
 
 /**
- * Sends the contact form to the owner's existing external email endpoint.
- *
- * This deliberately mirrors the portfolio's sendBeacon payload contract:
- * JSON serialized as text/plain. HttpClient uses Angular's configured fetch
- * backend so the response can be checked; sendBeacon's boolean cannot confirm
- * that the service accepted a message. A 2xx response confirms endpoint
- * acceptance only, not delivery to the recipient's mailbox.
+ * Sends an enquiry to the existing external email endpoint using its legacy
+ * three-field contract. Rich form fields are folded into `message` rather than
+ * sent as unverified top-level keys. HttpClient lets the page inspect the
+ * response; a successful HTTP response is only a service acknowledgement, not
+ * proof that the recipient's mailbox received the email.
  */
 @Injectable({ providedIn: 'root' })
 export class ContactEmailService {
@@ -24,13 +22,19 @@ export class ContactEmailService {
   async submit(data: ContactFormData): Promise<void> {
     this.assertEndpointConfigured();
 
-    const payload = JSON.stringify({
-      name: data.name,
-      email: data.email,
-      enquiryType: data.enquiryType,
-      subject: data.subject,
-      message: data.message,
-    } satisfies ContactFormData);
+    const company = data.company?.trim();
+    const legacyPayload = {
+      name: data.name.trim(),
+      email: data.email.trim(),
+      message: [
+        `Enquiry type: ${data.enquiryType}`,
+        `Subject: ${data.subject.trim()}`,
+        ...(company ? [`Company / Brand Name: ${company}`] : []),
+        '',
+        data.message,
+      ].join('\n'),
+    } satisfies Pick<ContactFormData, 'name' | 'email' | 'message'>;
+    const payload = JSON.stringify(legacyPayload);
 
     await firstValueFrom(
       this.http
