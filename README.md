@@ -90,6 +90,13 @@ top-level fields are sent. The page also exposes the previously public contact
 email and the configured Instagram profile as direct alternatives. No mail
 server, provider SDK, database, or new backend is included in this repository.
 
+The global floating WhatsApp link reads `defaultAppConfig.whatsappPhoneNumber`
+in `src/app/core/config/app-config.ts`. Set it to your full international number
+using digits only (include the country code; omit `+`, spaces, and hyphens). The
+link uses WhatsApp Click to Chat with a prefilled message and never sends it
+automatically. Until a valid number is configured, it opens WhatsApp's contact
+picker with the same message.
+
 The browser sends JSON as `text/plain;charset=UTF-8` through Angular's
 fetch-backed `HttpClient` so it can inspect an HTTP response. The client allows
 up to 60 seconds for Render's sleeping service to wake. A 2xx response without

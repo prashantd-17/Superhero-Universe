@@ -26,6 +26,8 @@ export interface AppConfig {
   };
   /** Public contact address used only for the visitor's mailto alternative. */
   contactEmailAddress: string;
+  /** International WhatsApp number: digits only, including country code, with no plus or separators. */
+  whatsappPhoneNumber: string;
   /** Public, externally hosted contact endpoint. Its recipient is configured server-side. */
   contactEmailEndpoint: string;
   ads: AdConfig;
@@ -48,6 +50,8 @@ export const defaultAppConfig: AppConfig = {
   },
   // Public contact address; this was previously used as the public FormSubmit recipient.
   contactEmailAddress: 'dprash77@gmail.com',
+  // Update this with the full international number using digits only (country code included).
+  whatsappPhoneNumber: '',
   // Public service URL only; never put recipient credentials or email passwords here.
   contactEmailEndpoint: 'https://thumbnail-backend-g1bn.onrender.com/send-email',
   ads: {
