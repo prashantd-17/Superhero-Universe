@@ -40,7 +40,7 @@ export const defaultAppConfig: AppConfig = {
     tagline: 'The digital home of Marvel & DC fandom.',
     instagramHandle: '@thesuperhero_universe',
     instagramUrl: 'https://www.instagram.com/thesuperhero_universe/',
-    followersLabel: '20K+',
+    followersLabel: '25K+',
   },
   characterApi: {
     url: 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json',

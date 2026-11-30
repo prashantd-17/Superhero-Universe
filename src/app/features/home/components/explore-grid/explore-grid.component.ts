@@ -212,13 +212,13 @@ export class ExploreGridComponent {
       accent: '#a855f7',
       icon: 'bolt',
     },
-    {
-      id: 'shop',
-      title: 'Fan Shop',
-      desc: 'Figures, comics, posters & merch.',
-      link: '/products',
-      accent: '#ff7a29',
-      icon: 'tag',
-    },
+    // {
+    //   id: 'shop',
+    //   title: 'Fan Shop',
+    //   desc: 'Figures, comics, posters & merch.',
+    //   link: '/products',
+    //   accent: '#ff7a29',
+    //   icon: 'tag',
+    // },
   ];
 }

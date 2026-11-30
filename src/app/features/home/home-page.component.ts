@@ -172,7 +172,7 @@ import { HOME_CONTENT } from './home-content';
       </section>
 
       <!-- Featured products -->
-      <section class="section" aria-labelledby="shop-title">
+      <!-- <section class="section" aria-labelledby="shop-title">
         <div class="head-row">
           <app-section-header
             kicker="Fan shop"
@@ -191,7 +191,7 @@ import { HOME_CONTENT } from './home-content';
         } @else {
           <p class="soft-note">The shop is being stocked — new drops incoming.</p>
         }
-      </section>
+      </section> -->
 
       <!-- Instagram -->
       <section class="section" aria-labelledby="ig-title">

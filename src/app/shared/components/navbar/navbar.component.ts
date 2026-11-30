@@ -191,20 +191,28 @@ interface NavLink {
     }
 
     .nav {
-      position: relative;
-      border-bottom: 1px solid transparent;
-      transition:
-        background 0.3s ease,
-        border-color 0.3s ease,
-        backdrop-filter 0.3s ease;
-    }
+  position: relative;
+  background: rgba(5, 8, 14, 0.88);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 
-    .nav.scrolled {
-      background: rgba(5, 8, 14, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom-color: var(--panel-border);
-    }
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+.nav.scrolled {
+  background: rgba(5, 8, 14, 0.94);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+  border-bottom: 1px solid rgba(56, 225, 255, 0.16);
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.03);
+}
 
     .nav-inner {
       display: flex;
@@ -562,6 +570,22 @@ interface NavLink {
         width: 220px;
       }
     }
+
+    .search {
+  overflow: hidden;
+}
+
+.search-btn {
+  flex-shrink: 0;
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.search-input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
   `,
 })
 export class NavbarComponent implements AfterViewInit, OnDestroy {
@@ -576,7 +600,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     { label: 'Movies', path: '/movies' },
     { label: 'Comics / Lore', path: '/lore' },
     { label: 'Battle Arena', path: '/battle-arena' },
-    { label: 'Products', path: '/products' },
+    // { label: 'Products', path: '/products' },
     { label: 'Instagram', path: '/instagram' },
   ];
 
