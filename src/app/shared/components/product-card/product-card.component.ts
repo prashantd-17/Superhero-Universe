@@ -72,30 +72,19 @@ import { ImageTone, SmartImageComponent } from '../smart-image/smart-image.compo
       flex-direction: column;
       height: 100%;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       overflow: hidden;
-      background: rgba(10, 14, 22, 0.6);
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+      background: var(--panel);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--card-accent, rgba(56, 225, 255, 0.35));
-      box-shadow: 0 16px 36px -18px var(--card-glow, rgba(56, 225, 255, 0.35));
+      border-color: var(--card-accent, var(--accent));
+      box-shadow: 4px 4px 0 var(--ink);
     }
 
-    :host(.u-marvel) .card:hover {
-      --card-accent: rgba(255, 61, 78, 0.45);
-      --card-glow: rgba(255, 61, 78, 0.35);
-    }
-
-    :host(.u-dc) .card:hover {
-      --card-accent: rgba(47, 124, 255, 0.45);
-      --card-glow: rgba(47, 124, 255, 0.35);
-    }
+    .card.u-marvel:hover { --card-accent: var(--marvel); }
+    .card.u-dc:hover { --card-accent: var(--dc); }
 
     .media {
       position: relative;
@@ -108,29 +97,18 @@ import { ImageTone, SmartImageComponent } from '../smart-image/smart-image.compo
       inset: 0;
       display: grid;
       place-items: center;
-      background:
-        radial-gradient(120% 100% at 50% 0%, rgba(56, 225, 255, 0.1), transparent 60%),
-        linear-gradient(160deg, #0b1120, #070a12);
+      background: var(--bg-2);
     }
 
-    :host(.u-marvel) .art {
-      background:
-        radial-gradient(120% 100% at 50% 0%, rgba(255, 61, 78, 0.14), transparent 60%),
-        linear-gradient(160deg, #170b10, #070a12);
-    }
-
-    :host(.u-dc) .art {
-      background:
-        radial-gradient(120% 100% at 50% 0%, rgba(47, 124, 255, 0.14), transparent 60%),
-        linear-gradient(160deg, #0a1020, #070a12);
-    }
+    .card.u-marvel .art { background: #f4e4e1; }
+    .card.u-dc .art { background: #e6edf3; }
 
     .glyph {
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 4.2rem;
       letter-spacing: 0.1em;
-      color: rgba(232, 236, 244, 0.1);
+      color: rgba(23, 24, 22, 0.18);
       user-select: none;
     }
 
@@ -139,12 +117,12 @@ import { ImageTone, SmartImageComponent } from '../smart-image/smart-image.compo
       top: 0.7rem;
       left: 0.7rem;
       padding: 0.3em 0.8em;
-      border-radius: 999px;
-      background: rgba(56, 225, 255, 0.15);
-      border: 1px solid rgba(56, 225, 255, 0.4);
-      color: var(--accent);
+      border-radius: 2px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #fffdf8;
       font-family: var(--font-ui);
-      font-weight: 700;
+      font-weight: 500;
       font-size: 0.65rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -177,9 +155,9 @@ import { ImageTone, SmartImageComponent } from '../smart-image/smart-image.compo
     }
 
     .name {
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 1.02rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.18rem;
       line-height: 1.3;
       margin: 0;
     }
@@ -218,7 +196,7 @@ import { ImageTone, SmartImageComponent } from '../smart-image/smart-image.compo
 
     .save {
       margin-left: auto;
-      color: #6ee7b7;
+      color: #52785a;
       font-family: var(--font-ui);
       font-weight: 700;
       font-size: 0.72rem;

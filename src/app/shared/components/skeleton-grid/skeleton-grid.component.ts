@@ -27,98 +27,68 @@ export type SkeletonVariant = 'character' | 'movie' | 'product' | 'wide';
   styles: `
     .grid {
       display: grid;
-      gap: 1.1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
     }
 
-    .v-character,
-    .v-movie,
-    .v-product {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    .v-character .card,
+    .v-movie .card,
+    .v-product .card { grid-column: span 6; }
 
-    @media (min-width: 640px) {
-      .v-character,
-      .v-movie,
-      .v-product {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .v-character,
-      .v-movie,
-      .v-product {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .v-wide {
-      grid-template-columns: 1fr;
-    }
+    .v-wide .card { grid-column: 1 / -1; }
 
     .card {
-      border: 1px solid var(--panel-border);
-      border-radius: 14px;
+      min-width: 0;
       overflow: hidden;
-      background: rgba(10, 14, 22, 0.6);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
+      background: var(--panel);
     }
 
     .media {
       width: 100%;
       aspect-ratio: 3 / 4;
-      background: linear-gradient(
-        110deg,
-        rgba(148, 163, 184, 0.05) 30%,
-        rgba(148, 163, 184, 0.11) 50%,
-        rgba(148, 163, 184, 0.05) 70%
-      );
-      background-size: 200% 100%;
-      animation: shimmer 1.5s ease-in-out infinite;
+      background: var(--surface-2);
+      animation: placeholder-pulse 1.3s ease-in-out infinite alternate;
     }
 
-    .v-movie .media {
-      aspect-ratio: 2 / 3;
-    }
-
+    .v-movie .media { aspect-ratio: 2 / 3; }
     .v-product .media,
-    .v-wide .media {
-      aspect-ratio: 1 / 1;
-    }
+    .v-wide .media { aspect-ratio: 4 / 3; }
 
-    .body {
-      padding: 0.9rem;
-      display: grid;
-      gap: 0.5rem;
-    }
+    .body { display: grid; gap: 0.55rem; padding: 0.9rem; }
 
     .line {
-      height: 0.85rem;
-      border-radius: 6px;
-      background: linear-gradient(
-        110deg,
-        rgba(148, 163, 184, 0.07) 30%,
-        rgba(148, 163, 184, 0.14) 50%,
-        rgba(148, 163, 184, 0.07) 70%
-      );
-      background-size: 200% 100%;
-      animation: shimmer 1.5s ease-in-out infinite;
+      height: 0.8rem;
+      background: var(--surface-2);
+      animation: placeholder-pulse 1.3s ease-in-out infinite alternate;
     }
 
-    .w-70 {
-      width: 70%;
-    }
-    .w-45 {
-      width: 45%;
+    .w-70 { width: 70%; }
+    .w-45 { width: 45%; }
+
+    @keyframes placeholder-pulse {
+      from { opacity: 0.55; }
+      to { opacity: 1; }
     }
 
-    @keyframes shimmer {
-      from {
-        background-position: 180% 0;
-      }
-      to {
-        background-position: -20% 0;
-      }
+    @media (min-width: 640px) {
+      .v-character .card,
+      .v-movie .card,
+      .v-product .card { grid-column: span 4; }
     }
+
+    @media (min-width: 1024px) {
+      .v-character .card,
+      .v-movie .card,
+      .v-product .card { grid-column: span 3; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .media,
+      .line { animation: none; }
+    }
+
   `,
 })
 export class SkeletonGridComponent {

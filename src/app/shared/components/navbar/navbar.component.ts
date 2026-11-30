@@ -39,13 +39,13 @@ interface NavLink {
             <svg viewBox="0 0 64 64" width="34" height="34">
               <defs>
                 <linearGradient id="nav-shield" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#38e1ff" />
-                  <stop offset="1" stop-color="#2f6bff" />
+                  <stop offset="0" stop-color="#c74331" />
+                  <stop offset="1" stop-color="#c74331" />
                 </linearGradient>
               </defs>
               <path
                 d="M32 3 57 12.5v17.6c0 15.6-10.6 27.2-25 31-14.4-3.8-25-15.4-25-31V12.5L32 3Z"
-                fill="#0b101c"
+                fill="#171816"
                 stroke="url(#nav-shield)"
                 stroke-width="3"
               />
@@ -191,39 +191,30 @@ interface NavLink {
     }
 
     .nav {
-  position: relative;
-  background: rgba(5, 8, 14, 0.88);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      position: relative;
+      background: var(--bg-0);
+      border-bottom: 1px solid var(--text-0);
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
 
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    backdrop-filter 0.3s ease;
-}
-
-.nav.scrolled {
-  background: rgba(5, 8, 14, 0.94);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-
-  border-bottom: 1px solid rgba(56, 225, 255, 0.16);
-
-  box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.35),
-    0 1px 0 rgba(255, 255, 255, 0.03);
-}
+    .nav.scrolled {
+      background: var(--bg-0);
+      border-bottom-color: var(--accent);
+      box-shadow: 0 3px 0 rgba(23, 24, 22, 0.05);
+    }
 
     .nav-inner {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      height: 60px;
+      gap: clamp(0.75rem, 1.5vw, 1.4rem);
+      height: 76px;
     }
 
     @media (max-width: 600px) {
-      .nav-inner { height: 54px; gap: 0.75rem; }
-      .brand-text { display: none; }
+      .nav-inner { height: 64px; gap: 0.65rem; }
+      .brand-text { display: flex; }
+      .brand-top { font-size: 0.48rem; letter-spacing: 0.1em; }
+      .brand-bottom { font-size: 0.75rem; letter-spacing: 0; }
     }
 
     .brand {
@@ -237,7 +228,7 @@ interface NavLink {
 
     .brand-mark {
       display: inline-flex;
-      filter: drop-shadow(0 0 8px rgba(56, 225, 255, 0.35));
+      flex: 0 0 auto;
     }
 
     .brand-text {
@@ -272,16 +263,16 @@ interface NavLink {
 
     .link {
       position: relative;
-      padding: 0.55em 0.85em;
+      padding: 0.55em 0.58em;
       font-family: var(--font-ui);
-      font-weight: 600;
-      font-size: 0.86rem;
-      letter-spacing: 0.1em;
+      font-weight: 500;
+      font-size: 0.61rem;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
-      color: var(--text-1);
+      color: var(--text-2);
       text-decoration: none;
-      border-radius: 8px;
-      transition: color 0.2s ease;
+      border-radius: 0;
+      transition: color 160ms ease;
       white-space: nowrap;
     }
 
@@ -319,17 +310,14 @@ interface NavLink {
       align-items: center;
       gap: 0.5rem;
       border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.07);
-      padding: 0.35rem 0.4rem 0.35rem 0.9rem;
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 0.28rem 0.3rem 0.28rem 0.65rem;
       margin-left: auto;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 160ms ease;
     }
 
-    .search:focus-within {
-      border-color: rgba(56, 225, 255, 0.5);
-      box-shadow: 0 0 16px rgba(56, 225, 255, 0.12);
-    }
+    .search:focus-within { border-color: var(--accent); }
 
     .search-icon {
       color: var(--text-2);
@@ -355,21 +343,19 @@ interface NavLink {
       appearance: none;
       border: none;
       cursor: pointer;
-      border-radius: 999px;
-      padding: 0.42em 1em;
+      border-radius: var(--radius);
+      padding: 0.5em 0.8em;
       font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
+      font-weight: 500;
+      font-size: 0.62rem;
+      letter-spacing: 0.025em;
       text-transform: uppercase;
-      color: #041018;
-      background: linear-gradient(135deg, #38e1ff, #2f6bff);
-      transition: filter 0.2s ease;
+      color: var(--paper-soft);
+      background: var(--ink);
+      transition: background-color 160ms ease;
     }
 
-    .search-btn:hover {
-      filter: brightness(1.1);
-    }
+    .search-btn:hover { background: var(--accent); }
 
     .follow {
       display: none;
@@ -377,25 +363,24 @@ interface NavLink {
       gap: 0.45rem;
       text-decoration: none;
       color: var(--text-0);
-      border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      padding: 0.5em 1em;
+      border: 1px solid var(--text-0);
+      border-radius: var(--radius);
+      padding: 0.55em 0.75em;
       font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      font-weight: 500;
+      font-size: 0.62rem;
+      letter-spacing: 0.015em;
+      transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
       flex-shrink: 0;
     }
 
     .follow:hover {
-      border-color: rgba(255, 122, 41, 0.55);
-      box-shadow: 0 0 16px rgba(255, 122, 41, 0.18);
+      color: var(--paper-soft);
+      background: var(--ink);
+      border-color: var(--ink);
     }
 
-    .follow svg {
-      color: #ff7a29;
-    }
+    .follow svg { color: var(--accent); }
 
     .menu-btn {
       display: inline-flex;
@@ -407,8 +392,8 @@ interface NavLink {
       padding: 10px;
       margin-left: auto;
       background: transparent;
-      border: 1px solid var(--panel-border);
-      border-radius: 10px;
+      border: 1px solid var(--text-0);
+      border-radius: var(--radius);
       cursor: pointer;
     }
 
@@ -436,9 +421,7 @@ interface NavLink {
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 5, 9, 0.6);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
+      background: rgba(23, 24, 22, 0.42);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -461,10 +444,8 @@ interface NavLink {
       flex-direction: column;
       gap: 1.2rem;
       padding: 1.1rem 1.2rem 1.6rem;
-      background: rgba(7, 10, 18, 0.96);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-left: 1px solid var(--panel-border);
+      background: var(--bg-1);
+      border-left: 1px solid var(--text-0);
       transform: translateX(105%);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
@@ -491,8 +472,8 @@ interface NavLink {
 
     .drawer-close {
       background: transparent;
-      border: 1px solid var(--panel-border);
-      border-radius: 10px;
+      border: 1px solid var(--text-0);
+      border-radius: var(--radius);
       color: var(--text-0);
       width: 38px;
       height: 38px;
@@ -514,29 +495,26 @@ interface NavLink {
     .drawer-links {
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0;
+      border-top: 1px solid var(--panel-border);
     }
 
     .drawer-link {
       display: block;
-      padding: 0.75em 0.9em;
-      border-radius: 10px;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--panel-border);
       font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 500;
+      font-size: 1.55rem;
+      letter-spacing: -0.025em;
       color: var(--text-1);
       text-decoration: none;
-      border: 1px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: color 160ms ease;
     }
 
     .drawer-link:hover,
     .drawer-link.active {
-      color: var(--text-0);
-      border-color: var(--panel-border);
-      background: rgba(56, 225, 255, 0.06);
+      color: var(--accent);
     }
 
     .follow-big {
@@ -545,7 +523,7 @@ interface NavLink {
       margin-top: auto;
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 1120px) {
       .links {
         display: flex;
       }

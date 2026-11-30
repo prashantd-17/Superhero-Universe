@@ -110,8 +110,8 @@ type CategoryFilter = 'all' | ProductCategory;
     .disclosure {
       margin: 1rem 0 0;
       padding: 0.8rem 1rem;
-      border: 1px dashed var(--panel-border);
-      border-radius: 10px;
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
       color: var(--text-2);
       font-size: 0.8rem;
       line-height: 1.6;
@@ -128,14 +128,18 @@ type CategoryFilter = 'all' | ProductCategory;
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
     }
 
-    @media (min-width: 1000px) {
-      .grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
+    .grid app-product-card { grid-column: span 6; }
+
+    @media (max-width: 520px) {
+      .grid app-product-card { grid-column: 1 / -1; }
+    }
+
+    @media (min-width: 760px) {
+      .grid app-product-card { grid-column: span 3; }
     }
 
     .featured-grid {
@@ -144,8 +148,9 @@ type CategoryFilter = 'all' | ProductCategory;
 
     .empty-shop {
       color: var(--text-1);
-      border: 1px dashed var(--panel-border);
-      border-radius: 12px;
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
+      background: var(--panel);
       padding: 2rem 1.4rem;
       line-height: 1.6;
       margin-bottom: 3rem;

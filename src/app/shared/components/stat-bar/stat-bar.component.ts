@@ -25,7 +25,7 @@ import {
       <div class="track" role="progressbar" [attr.aria-label]="label"
            [attr.aria-valuenow]="value ?? 0" aria-valuemin="0" [attr.aria-valuemax]="max">
         <div class="fill" [style.width.%]="inView ? pct : 0"
-             [style.transition-delay.ms]="delay"></div>
+             [style.transition-delay.ms]="delay" [style.--stat-accent]="accent"></div>
       </div>
     </div>
   `,
@@ -61,17 +61,14 @@ import {
     .track {
       position: relative;
       height: 6px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
       overflow: hidden;
+      background: var(--surface-2);
     }
 
     .fill {
       position: absolute;
       inset: 0 auto 0 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--stat-accent, #22b8d8), #7ceaff);
-      box-shadow: 0 0 12px rgba(56, 225, 255, 0.35);
+      background: var(--stat-accent, var(--accent));
       transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: width;
     }
@@ -85,8 +82,8 @@ export class StatBarComponent implements AfterViewInit, OnDestroy {
   @Input() value?: number;
   @Input() max = 100;
   @Input() delay = 0;
-  /** CSS color used for the gradient start, e.g. the universe accent. */
-  @Input() accent = '#22b8d8';
+  /** CSS color used to distinguish the character's universe. */
+  @Input() accent = '#c74331';
 
   inView = false;
 

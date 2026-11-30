@@ -34,14 +34,13 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
       text-align: center;
       gap: 0.75rem;
       padding: 3.5rem 1.5rem;
-      border: 1px solid rgba(255, 122, 41, 0.35);
-      border-radius: 16px;
-      background: rgba(255, 122, 41, 0.05);
+      border: 1px solid var(--panel-border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--panel);
     }
 
-    .icon {
-      color: rgba(255, 154, 92, 0.75);
-    }
+    .icon { color: var(--accent); }
 
     .title {
       font-family: var(--font-display);

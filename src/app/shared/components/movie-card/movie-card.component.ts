@@ -60,32 +60,28 @@ import { MoviePosterComponent } from '../movie-poster/movie-poster.component';
       height: 100%;
       overflow: hidden;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      background: rgba(10, 14, 22, 0.85);
+      border-radius: var(--radius);
+      background: var(--panel);
       color: var(--text-0);
       text-decoration: none;
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-      --card-accent: rgba(168, 85, 247, 0.55);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+      --card-accent: var(--cosmic);
     }
     .card.u-marvel {
-      --card-accent: rgba(255, 61, 78, 0.55);
+      --card-accent: var(--marvel);
     }
     .card.u-dc {
-      --card-accent: rgba(47, 124, 255, 0.55);
+      --card-accent: var(--dc);
     }
     .card:hover,
     .card:focus-visible {
-      transform: translateY(-5px);
       border-color: var(--card-accent);
-      box-shadow: 0 18px 40px -18px var(--card-accent);
+      box-shadow: 4px 4px 0 var(--ink);
     }
     .poster {
       position: relative;
       aspect-ratio: 2 / 3;
-      background: #080c14;
+      background: var(--bg-2);
       border-bottom: 1px solid var(--panel-border);
     }
     .poster app-movie-poster {

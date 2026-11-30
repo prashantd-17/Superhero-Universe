@@ -121,20 +121,14 @@ interface ContentCategory {
 
     .cats {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
     }
 
-    @media (min-width: 640px) {
-      .cats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+    .cat { grid-column: span 6; }
 
     @media (min-width: 1000px) {
-      .cats {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .cat { grid-column: span 4; }
     }
 
     .cat {
@@ -143,14 +137,14 @@ interface ContentCategory {
       gap: 0.4rem;
       padding: 1.2rem 1.25rem 1.3rem;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      background: rgba(10, 14, 22, 0.5);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      border-radius: var(--radius);
+      background: var(--panel);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
     }
 
     .cat:hover {
-      transform: translateY(-3px);
-      border-color: rgba(238, 42, 123, 0.4);
+      border-color: var(--accent);
+      box-shadow: 4px 4px 0 var(--ink);
     }
 
     .cat-icon {
@@ -174,22 +168,27 @@ interface ContentCategory {
 
     .loop {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
       align-items: stretch;
     }
 
+    .step { grid-column: span 12; }
+    .step-arrow { display: none; }
+
     @media (min-width: 900px) {
-      .loop {
-        grid-template-columns: 1fr auto 1fr auto 1fr;
-      }
+      .step { grid-column: span 4; }
     }
 
     .step {
       padding: 1.4rem 1.4rem 1.5rem;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      background: rgba(10, 14, 22, 0.5);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    @media (max-width: 600px) {
+      .cat { grid-column: 1 / -1; }
     }
 
     .step-num {
@@ -237,13 +236,13 @@ interface ContentCategory {
       letter-spacing: 0.04em;
       padding: 0.45em 1em;
       border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      border-radius: var(--radius);
+      transition: color 160ms ease, border-color 160ms ease;
     }
 
     .hashtag:hover {
-      color: #ff7ab8;
-      border-color: rgba(238, 42, 123, 0.5);
+      color: var(--accent);
+      border-color: var(--accent);
     }
   `,
 })

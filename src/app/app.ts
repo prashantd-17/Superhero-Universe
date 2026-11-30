@@ -25,8 +25,10 @@ import { FloatingWhatsAppComponent } from './shared/components/floating-whatsapp
       z-index: 200;
       padding: 0.65rem 1.1rem;
       background: var(--accent);
-      color: #041018;
-      border-radius: 8px;
+      color: #fffdf8;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: 3px 3px 0 var(--ink);
       font-family: var(--font-ui);
       font-weight: 700;
       font-size: 0.85rem;

@@ -53,19 +53,19 @@ import { TrackDirective } from '../../directives/track.directive';
   styles: `
     .ig-panel {
       position: relative;
-      border-radius: 18px;
-      padding: 1.5px;
-      background: linear-gradient(
-        45deg,
-        #f9ce34 0%,
-        #ee2a7b 45%,
-        #6228d7 100%
-      );
+      border: 1px solid var(--ink);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--ink);
+      --text-0: #fffdf8;
+      --text-1: #d7d1c6;
+      --text-2: #aaa397;
+      --panel-border: rgba(255, 253, 248, 0.24);
     }
 
     .ring {
-      border-radius: 16.5px;
-      background: rgba(6, 9, 16, 0.92);
+      border-radius: 0;
+      background: transparent;
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
@@ -84,11 +84,11 @@ import { TrackDirective } from '../../directives/track.directive';
       flex-shrink: 0;
       width: 84px;
       height: 84px;
-      border-radius: 50%;
+      border-radius: 2px;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at 30% 25%, #1a2338, #0a0f1c);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--accent);
+      border: 1px solid rgba(255, 253, 248, 0.26);
     }
 
     .info {
@@ -138,6 +138,14 @@ import { TrackDirective } from '../../directives/track.directive';
 
     .btn-ig {
       align-self: flex-start;
+      color: #fffdf8;
+      border-color: rgba(255, 253, 248, 0.6);
+    }
+
+    .btn-ig:hover {
+      color: #fffdf8;
+      border-color: var(--accent);
+      background: var(--accent);
     }
 
     @media (min-width: 768px) {

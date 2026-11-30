@@ -60,36 +60,22 @@ export type ImageTone = 'accent' | 'marvel' | 'dc' | 'cosmic' | 'neutral';
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background:
-        radial-gradient(120% 90% at 50% 0%, rgba(56, 225, 255, 0.1), transparent 60%),
-        linear-gradient(180deg, #0b1120 0%, #070a12 100%);
+      background: var(--surface-2);
     }
-    :host(.tone-marvel) {
-      background:
-        radial-gradient(120% 90% at 50% 0%, rgba(255, 61, 78, 0.16), transparent 60%),
-        linear-gradient(180deg, #170b10 0%, #070a12 100%);
-    }
-    :host(.tone-dc) {
-      background:
-        radial-gradient(120% 90% at 50% 0%, rgba(47, 124, 255, 0.16), transparent 60%),
-        linear-gradient(180deg, #0a1020 0%, #070a12 100%);
-    }
-    :host(.tone-cosmic) {
-      background:
-        radial-gradient(120% 90% at 50% 0%, rgba(168, 85, 247, 0.18), transparent 60%),
-        linear-gradient(180deg, #120a1e 0%, #070a12 100%);
-    }
-    :host(.tone-neutral) {
-      background: #0b1120;
-    }
+
+    :host(.tone-marvel) { background: #f1e1dd; }
+    :host(.tone-dc) { background: #e4eaf0; }
+    :host(.tone-cosmic) { background: #ebe6f0; }
+    :host(.tone-neutral) { background: var(--bg-2); }
+
     .img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      /* Never hide a successfully cached/SSR image behind a missed load event. */
       opacity: 1;
     }
+
     .placeholder {
       position: absolute;
       inset: 0;
@@ -101,43 +87,34 @@ export type ImageTone = 'accent' | 'marvel' | 'dc' | 'cosmic' | 'neutral';
       padding: 1rem;
       text-align: center;
     }
+
     .initials {
+      color: rgba(23, 24, 22, 0.22);
       font-family: var(--font-display);
-      font-weight: 800;
       font-size: clamp(2.2rem, 6vw, 3.4rem);
-      letter-spacing: 0.08em;
-      color: rgba(232, 236, 244, 0.25);
+      font-weight: 500;
+      letter-spacing: 0.04em;
       user-select: none;
     }
-    .fallback-label {
-      color: var(--text-2);
-      font-size: 0.75rem;
-    }
+
+    .fallback-label { color: var(--text-2); font-size: 0.72rem; }
+
     .shimmer {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        110deg,
-        transparent 30%,
-        rgba(148, 163, 184, 0.08) 50%,
-        transparent 70%
-      );
-      background-size: 200% 100%;
-      animation: shimmer 1.4s ease-in-out infinite;
+      background: rgba(255, 253, 248, 0.32);
+      animation: image-pulse 1s ease-in-out infinite alternate;
     }
-    @keyframes shimmer {
-      from {
-        background-position: 180% 0;
-      }
-      to {
-        background-position: -20% 0;
-      }
+
+    @keyframes image-pulse {
+      from { opacity: 0.25; }
+      to { opacity: 0.8; }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .shimmer {
-        animation: none;
-      }
+      .shimmer { animation: none; }
     }
+
   `,
 })
 export class SmartImageComponent implements OnChanges {

@@ -181,16 +181,13 @@ type AlignmentFilter = 'all' | 'good' | 'bad' | 'neutral';
       align-items: center;
       gap: 0.6rem;
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      background: rgba(148, 163, 184, 0.07);
-      padding: 0.5rem 0.6rem 0.5rem 1rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 0.75rem 0.8rem 0.75rem 1rem;
+      transition: border-color 160ms ease;
     }
 
-    .search:focus-within {
-      border-color: rgba(56, 225, 255, 0.5);
-      box-shadow: 0 0 18px rgba(56, 225, 255, 0.12);
-    }
+    .search:focus-within { border-color: var(--accent); }
 
     .search-icon {
       color: var(--text-2);
@@ -216,9 +213,9 @@ type AlignmentFilter = 'all' | 'good' | 'bad' | 'neutral';
     .clear {
       flex-shrink: 0;
       border: none;
-      background: rgba(148, 163, 184, 0.12);
+      background: var(--bg-2);
       color: var(--text-1);
-      border-radius: 8px;
+      border-radius: var(--radius);
       width: 32px;
       height: 32px;
       cursor: pointer;
@@ -227,7 +224,7 @@ type AlignmentFilter = 'all' | 'good' | 'bad' | 'neutral';
 
     .clear:hover {
       color: var(--text-0);
-      background: rgba(148, 163, 184, 0.2);
+      background: var(--surface-2);
     }
 
     .chip-groups {
@@ -238,20 +235,22 @@ type AlignmentFilter = 'all' | 'good' | 'bad' | 'neutral';
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
+    }
+
+    .grid app-character-card { grid-column: span 6; }
+
+    @media (max-width: 520px) {
+      .grid app-character-card { grid-column: 1 / -1; }
     }
 
     @media (min-width: 700px) {
-      .grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .grid app-character-card { grid-column: span 4; }
     }
 
     @media (min-width: 1100px) {
-      .grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .grid app-character-card { grid-column: span 3; }
     }
 
     .grid-block {
@@ -271,9 +270,10 @@ type AlignmentFilter = 'all' | 'good' | 'bad' | 'neutral';
       gap: 0.8rem;
       margin-bottom: 1.2rem;
       padding: 0.8rem 1rem;
-      border: 1px solid rgba(255, 122, 41, 0.35);
-      background: rgba(255, 122, 41, 0.06);
-      border-radius: 10px;
+      border: 1px solid var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      background: var(--panel);
+      border-radius: var(--radius);
       color: var(--text-1);
       font-size: 0.9rem;
     }
