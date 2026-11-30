@@ -15,6 +15,7 @@ export const INDEXABLE_ROUTES = [
   '/products',
   '/battle-arena',
   '/instagram',
+  '/contact',
 ] as const;
 
 const firstHeader = (value?: string): string | undefined => value?.split(',')[0]?.trim();

@@ -6,7 +6,8 @@ character archive and community hub for Marvel & DC fans.
 Built with **Angular 20** (standalone components, SCSS, RxJS, SSR + prerendering,
 zone-based change detection). No UI frameworks, no state libraries — clean,
 modular architecture with a hard data-source boundary so the frontend can be
-repointed to a real backend later without a rewrite.
+repointed to a real backend later without a rewrite. Contact enquiries are sent
+directly to a separately hosted email endpoint; this project adds no email backend.
 
 ---
 
@@ -15,7 +16,7 @@ repointed to a real backend later without a rewrite.
 ```bash
 npm install
 npm start            # dev server with SSR at http://localhost:4200
-npm run build        # production build (browser + server bundles, 6 prerendered routes)
+npm run build        # production build (browser + server bundles, 7 prerendered routes)
 node dist/superhero-universe/server/server.mjs   # run the production server
 ```
 
@@ -34,6 +35,7 @@ Node 20+ required.
 | `/battle-arena`     | Side-by-side 6-stat hero comparison with local fan voting                             |
 | `/products`         | Fan shop (affiliate links, JSON-driven, no payments)                                  |
 | `/instagram`        | Follow funnel for @thesuperhero_universe                                              |
+| `/contact`          | Brand collaborations, sponsorships, partnerships and general enquiries                |
 | `**`                | 404 page                                                                              |
 
 ## Architecture
@@ -59,11 +61,11 @@ Key decisions:
 - **Data-source boundary.** The UI only ever sees internal `Superhero`/`Movie`/
   `Product` models via `CharacterDataSource` & co. Swapping Akabab for a backend
   = replacing one `useClass` in `app.config.ts` (marked "DATA SOURCE SWAP POINT").
-- **Server strategy.** Six static routes are **prerendered** at build time.
-  Movie archive/detail routes render their bundled catalog with **SSR**, including
-  query-string filters, real poster markup and structured data. Character data
-  still loads after hydration. Online poster refresh also runs after hydration,
-  so no SSR route waits for a third-party API.
+- **Server strategy.** Seven static routes are **prerendered** at build time,
+  including the contact page. Movie archive/detail routes render their bundled
+  catalog with **SSR**, including query-string filters, real poster markup and
+  structured data. Character data still loads after hydration. Online poster
+  refresh also runs after hydration, so no SSR route waits for a third-party API.
 - **SEO.** `SeoService` owns titles, meta, canonical and JSON-LD per page.
   Movie details have full `Movie`/`TVSeries` metadata on the server and update
   when navigating between titles. Character details upgrade slug-derived SEO
@@ -76,6 +78,52 @@ Key decisions:
   snapshot fallback (works fully offline/air-gapped).
 - **Accessibility.** Skip link, semantic landmarks, focus-visible styles,
   `prefers-reduced-motion` disables all animation.
+
+## Contact form delivery
+
+The `/contact` page sends `name`, `email`, `enquiryType`, `subject` and `message`
+to the existing external email endpoint configured in
+`src/app/core/config/app-config.ts` (`defaultAppConfig.contactEmailEndpoint`).
+The footer links to this page; it no longer posts to FormSubmit. No mail server,
+provider SDK, database, or new backend is included in this repository.
+
+The browser sends a `POST` whose body is `JSON.stringify(formData)` and whose
+content type is `text/plain;charset=UTF-8`, matching the portfolio's
+`sendBeacon()` + `Blob` request format. Angular's fetch-backed `HttpClient` is
+used so the page can inspect the HTTP response. A request is treated as accepted
+only for a 2xx response with no explicit rejection (`false`, `success: false`,
+`ok: false`, `accepted: false`, a rejected `status`, or an `error` value). A
+failure, timeout or unreadable CORS response leaves the form data in place and
+offers a retry.
+
+**Required endpoint configuration/contract:**
+
+1. Keep the endpoint URL in `defaultAppConfig.contactEmailEndpoint` (the
+   single frontend contact URL setting); change that value if the service moves.
+   The URL is public client configuration, not a place for credentials.
+2. The existing hosted service must accept a JSON object carried as `text/plain`
+   with these exact keys: `name`, `email`, `enquiryType`, `subject`, `message`.
+   It must include those values in the email it composes.
+3. The recipient address must be configured inside the hosted email service,
+   not added to this frontend. Do not put SMTP passwords, API keys or mail
+   credentials in `APP_CONFIG` or browser code.
+4. For browser confirmation, the service must allow the deployed website's
+   origin through CORS (`Access-Control-Allow-Origin`) and return a 2xx response
+   only after accepting the request. A simple `text/plain` POST avoids a CORS
+   preflight, but the browser still needs permission to read the response.
+5. A 2xx response confirms only that the endpoint accepted the request. It does
+   **not** prove that the recipient's mailbox received it.
+
+The portfolio component source files were not present in this checkout, and
+this environment cannot access the external `thumbnail-backend-g1bn.onrender.com`
+host, so its current request parser, CORS policy, recipient configuration and
+actual email delivery have **not** been verified here. The
+frontend contract follows the snippet supplied with the task. Confirm the
+service accepts all five keys, then submit a real test and verify receipt in the
+configured inbox before advertising the form as live. If the service only
+supports the older three-field payload, update its existing hosted configuration
+or code; this website deliberately does not add a backend or silently switch
+email providers.
 
 ## Deploy (Render — Node/SSR Web Service)
 
