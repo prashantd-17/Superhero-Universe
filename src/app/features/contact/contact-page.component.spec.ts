@@ -84,7 +84,7 @@ describe('ContactPageComponent', () => {
       email: 'not an email',
       company: 'x'.repeat(121),
       enquiryType: 'Brand Collaboration',
-      subject: 'ab',
+      subject: '   ',
       message: 'short',
     });
     fixture.detectChanges();
@@ -102,8 +102,8 @@ describe('ContactPageComponent', () => {
     expect(text).toContain('not just spaces');
     expect(text).toContain('valid email address');
     expect(text).toContain('120 characters or fewer');
-    expect(text).toContain('Subject must be at least 3 characters');
     expect(text).toContain('Message must be at least 10 characters');
+    expect(fixture.nativeElement.querySelector('#contact-subject-error')).toBeNull();
     expect(emailService.submit).not.toHaveBeenCalled();
   });
 
@@ -133,6 +133,26 @@ describe('ContactPageComponent', () => {
       `mailto:${defaultAppConfig.contactEmailAddress}`,
     );
     expect(fixture.nativeElement.querySelector(`a[href="${defaultAppConfig.brand.instagramUrl}"]`)).not.toBeNull();
+  });
+
+  it('allows submission when the optional subject is left blank', async () => {
+    await fillForm();
+    setFormValues({ subject: '   ' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    await submitAndWait();
+
+    expect(emailService.submit).toHaveBeenCalledOnceWith({
+      name: 'Morgan Lee',
+      email: 'morgan@example.com',
+      company: 'Stark Industries',
+      enquiryType: 'Brand Collaboration',
+      subject: '',
+      message: 'Hello team,\n\nI would love to discuss a campaign.',
+    });
+    expect(fixture.nativeElement.querySelector('.toast-success')).not.toBeNull();
   });
 
   it('preserves entered values on failure and lets the visitor retry from the error toast', async () => {

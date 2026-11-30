@@ -83,6 +83,21 @@ describe('ContactEmailService', () => {
     await expectAsync(completion).toBeResolved();
   });
 
+  it('omits a blank optional subject from the composed legacy message', async () => {
+    const completion = service.submit({ ...enquiry, subject: '   ', company: '' });
+    const request = http.expectOne(defaultAppConfig.contactEmailEndpoint);
+
+    expect(JSON.parse(request.request.body as string)).toEqual({
+      name: 'Morgan Lee',
+      email: 'morgan@example.com',
+      message:
+        'Enquiry type: Brand Collaboration\n\n' +
+        'Hello team,\n\nI would love to discuss a campaign.',
+    });
+    request.flush('accepted', { status: 202, statusText: 'Accepted' });
+    await expectAsync(completion).toBeResolved();
+  });
+
   it('trims name, email and subject without changing the entered message', async () => {
     const completion = service.submit({
       ...enquiry,

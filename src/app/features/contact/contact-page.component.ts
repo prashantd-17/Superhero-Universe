@@ -250,7 +250,7 @@ export const CONTACT_SUCCESS_TOAST_DURATION_MS = 5_000;
                 </div>
 
                 <div class="field">
-                  <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+                  <label for="contact-subject">Subject <span class="field-optional">Optional</span></label>
                   <input
                     #contactField
                     #subjectModel="ngModel"
@@ -258,23 +258,14 @@ export const CONTACT_SUCCESS_TOAST_DURATION_MS = 5_000;
                     name="subject"
                     type="text"
                     [(ngModel)]="formData.subject"
-                    placeholder="What would you like to discuss?"
-                    minlength="3"
+                    placeholder="What would you like to discuss? (optional)"
                     maxlength="160"
-                    pattern="[\s\S]*\S[\s\S]*"
-                    required
                     [attr.aria-invalid]="subjectModel.invalid && (subjectModel.touched || subjectModel.dirty)"
                     [attr.aria-describedby]="subjectModel.invalid && (subjectModel.touched || subjectModel.dirty) ? 'contact-subject-error' : null"
                   />
                   @if (subjectModel.invalid && (subjectModel.touched || subjectModel.dirty)) {
                     <span id="contact-subject-error" class="field-error">
-                      @if (subjectModel.errors?.['maxlength']) {
-                        Subject must be 160 characters or fewer.
-                      } @else if (subjectModel.errors?.['minlength']) {
-                        Subject must be at least 3 characters.
-                      } @else {
-                        Please add a subject (not just spaces).
-                      }
+                      Subject must be 160 characters or fewer.
                     </span>
                   }
                 </div>
@@ -782,7 +773,7 @@ export class ContactPageComponent {
       message: this.formData.message,
     };
 
-    if (!data.name || !data.email || !data.subject || !data.message.trim()) {
+    if (!data.name || !data.email || !data.message.trim()) {
       this.markInvalidFieldsAndFocusFirst(form);
       return;
     }
