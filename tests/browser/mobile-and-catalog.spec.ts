@@ -30,6 +30,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280]) {
       '/contact',
     ]) {
       await page.goto(path, { waitUntil: 'networkidle' });
+      await expect(page.locator('app-floating-whatsapp .whatsapp-fab')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,
       );
@@ -47,6 +48,45 @@ for (const width of [320, 360, 390, 768, 1024, 1280]) {
     expect(errors).toEqual([]);
   });
 }
+
+test(
+  'WhatsApp Click-to-Chat remains visible and inside a narrow mobile viewport',
+  async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('/contact', { waitUntil: 'networkidle' });
+
+    const link = page.locator('app-floating-whatsapp .whatsapp-fab');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', /noopener.*noreferrer/);
+    const url = new URL((await link.getAttribute('href'))!);
+    expect(url.origin).toBe('https://wa.me');
+    expect(url.searchParams.get('text')).toContain('I came across Superhero Universe');
+
+    const box = await link.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+
+    const submitButton = page.locator('.submit-button');
+    await submitButton.scrollIntoViewIfNeeded();
+    const floatingBox = await link.boundingBox();
+    const submitBox = await submitButton.boundingBox();
+    expect(floatingBox).not.toBeNull();
+    expect(submitBox).not.toBeNull();
+    const overlapsSubmit =
+      floatingBox!.x < submitBox!.x + submitBox!.width &&
+      floatingBox!.x + floatingBox!.width > submitBox!.x &&
+      floatingBox!.y < submitBox!.y + submitBox!.height &&
+      floatingBox!.y + floatingBox!.height > submitBox!.y;
+    expect(overlapsSubmit).toBe(false);
+
+    await link.hover();
+    await expect(link.locator('.whatsapp-tooltip')).toBeVisible();
+  },
+);
 
 test('contact validation and floating success toast fit a narrow mobile viewport', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });

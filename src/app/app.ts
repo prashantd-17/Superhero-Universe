@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
+import { FloatingWhatsAppComponent } from './shared/components/floating-whatsapp/floating-whatsapp.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent, FooterComponent],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent, FloatingWhatsAppComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -14,6 +15,7 @@ import { FooterComponent } from './shared/components/footer/footer.component';
       <router-outlet />
     </main>
     <app-footer />
+    <app-floating-whatsapp />
   `,
   styles: `
     .skip-link {
