@@ -81,49 +81,46 @@ Key decisions:
 
 ## Contact form delivery
 
-The `/contact` page sends `name`, `email`, `enquiryType`, `subject` and `message`
-to the existing external email endpoint configured in
+The `/contact` page uses the existing endpoint in
 `src/app/core/config/app-config.ts` (`defaultAppConfig.contactEmailEndpoint`).
-The footer links to this page; it no longer posts to FormSubmit. No mail server,
-provider SDK, database, or new backend is included in this repository.
+The frontend preserves the legacy three-field JSON shape — `name`, `email`, and
+`message`. Enquiry type, subject, optional company / brand name, and the visitor's
+message are composed into the `message` value; no unverified top-level fields
+are sent. The page also exposes the previously public contact email and the
+configured Instagram profile as direct alternatives. No mail server, provider
+SDK, database, or new backend is included in this repository.
 
-The browser sends a `POST` whose body is `JSON.stringify(formData)` and whose
-content type is `text/plain;charset=UTF-8`, matching the portfolio's
-`sendBeacon()` + `Blob` request format. Angular's fetch-backed `HttpClient` is
-used so the page can inspect the HTTP response. A request is treated as accepted
-only for a 2xx response with no explicit rejection (`false`, `success: false`,
-`ok: false`, `accepted: false`, a rejected `status`, or an `error` value). A
-failure, timeout or unreadable CORS response leaves the form data in place and
-offers a retry.
+The browser sends JSON as `text/plain;charset=UTF-8` through Angular's
+fetch-backed `HttpClient` so it can inspect an HTTP response. The client allows
+up to 60 seconds for Render's sleeping service to wake. A 2xx response without
+an explicit rejection is presented as a service acknowledgement only — it does
+**not** prove that an email reached the recipient's inbox. Non-2xx responses,
+timeouts, and unreadable CORS/network failures retain the entered form values
+and allow a retry. The implementation does not fall back to `sendBeacon()`,
+which cannot confirm endpoint acceptance or mailbox delivery.
 
-**Required endpoint configuration/contract:**
+**External service checks still required:**
 
-1. Keep the endpoint URL in `defaultAppConfig.contactEmailEndpoint` (the
-   single frontend contact URL setting); change that value if the service moves.
-   The URL is public client configuration, not a place for credentials.
-2. The existing hosted service must accept a JSON object carried as `text/plain`
-   with these exact keys: `name`, `email`, `enquiryType`, `subject`, `message`.
-   It must include those values in the email it composes.
-3. The recipient address must be configured inside the hosted email service,
-   not added to this frontend. Do not put SMTP passwords, API keys or mail
-   credentials in `APP_CONFIG` or browser code.
-4. For browser confirmation, the service must allow the deployed website's
-   origin through CORS (`Access-Control-Allow-Origin`) and return a 2xx response
-   only after accepting the request. A simple `text/plain` POST avoids a CORS
-   preflight, but the browser still needs permission to read the response.
-5. A 2xx response confirms only that the endpoint accepted the request. It does
-   **not** prove that the recipient's mailbox received it.
+1. The only configured request target is
+   `https://thumbnail-backend-g1bn.onrender.com/send-email`; keep it public and
+   do not add SMTP credentials or private keys to `APP_CONFIG` or browser code.
+2. The hosted service must accept a JSON object carried as `text/plain` with
+   exactly `name`, `email`, and `message`, then include the composed message in
+   its email. Additional fields remain folded into `message` until support for
+   another contract is verified.
+3. The deployed site's origin must be allowed by the endpoint's CORS policy so
+   the browser can read the response. `text/plain` avoids a preflight, but does
+   not remove the need for `Access-Control-Allow-Origin`.
+4. Verify the service returns an acknowledgement only after accepting the
+   request, then send a real test and confirm it reaches the configured inbox.
+   A 2xx status alone is not proof of receipt.
 
-The portfolio component source files were not present in this checkout, and
-this environment cannot access the external `thumbnail-backend-g1bn.onrender.com`
-host, so its current request parser, CORS policy, recipient configuration and
-actual email delivery have **not** been verified here. The
-frontend contract follows the snippet supplied with the task. Confirm the
-service accepts all five keys, then submit a real test and verify receipt in the
-configured inbox before advertising the form as live. If the service only
-supports the older three-field payload, update its existing hosted configuration
-or code; this website deliberately does not add a backend or silently switch
-email providers.
+The portfolio's backend implementation and recipient mailbox are not available
+in this repository. A synthetic POST from this sandbox failed during TLS setup
+(`curl` exit 35, `SSL_ERROR_SYSCALL`) before any HTTP response was received, so
+the live parser, CORS policy, response semantics, recipient configuration, and
+actual email delivery remain unverified. No backend or alternate email provider
+is introduced here.
 
 ## Deploy (Render — Node/SSR Web Service)
 
