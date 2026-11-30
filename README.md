@@ -90,12 +90,13 @@ top-level fields are sent. The page also exposes the previously public contact
 email and the configured Instagram profile as direct alternatives. No mail
 server, provider SDK, database, or new backend is included in this repository.
 
-The global floating WhatsApp link reads `defaultAppConfig.whatsappPhoneNumber`
-in `src/app/core/config/app-config.ts`. Set it to your full international number
-using digits only (include the country code; omit `+`, spaces, and hyphens). The
-link uses WhatsApp Click to Chat with a prefilled message and never sends it
-automatically. Until a valid number is configured, it opens WhatsApp's contact
-picker with the same message.
+The global floating WhatsApp link reads `defaultAppConfig.brand.whatsappNumber`
+in `src/app/core/config/app-config.ts`. It is configured for the supplied Indian
+mobile number as `918010608406` (country code `91` plus the 10-digit mobile
+number). Keep the number in international digits-only format: omit `+`, spaces,
+parentheses, and hyphens. The link uses the official `https://wa.me/<number>`
+Click to Chat URL with a prefilled message and never sends it automatically. An
+empty or invalid number hides the link rather than opening a contact picker.
 
 The browser sends JSON as `text/plain;charset=UTF-8` through Angular's
 fetch-backed `HttpClient` so it can inspect an HTTP response. The client allows

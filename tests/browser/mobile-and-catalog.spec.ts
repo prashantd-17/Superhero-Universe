@@ -55,13 +55,18 @@ test(
     await page.setViewportSize({ width: 320, height: 844 });
     await page.goto('/contact', { waitUntil: 'networkidle' });
 
+    const expectedMessage =
+      'Hi! 👋 I came across Superhero Universe and would love to connect regarding a possible collaboration or business opportunity. Looking forward to hearing from you!';
     const link = page.locator('app-floating-whatsapp .whatsapp-fab');
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', /noopener.*noreferrer/);
-    const url = new URL((await link.getAttribute('href'))!);
+    const href = (await link.getAttribute('href'))!;
+    const url = new URL(href);
+    expect(url.href).toBe(href);
     expect(url.origin).toBe('https://wa.me');
-    expect(url.searchParams.get('text')).toContain('I came across Superhero Universe');
+    expect(url.pathname).toBe('/918010608406');
+    expect(url.searchParams.get('text')).toBe(expectedMessage);
 
     const box = await link.boundingBox();
     expect(box).not.toBeNull();
@@ -85,6 +90,32 @@ test(
 
     await link.hover();
     await expect(link.locator('.whatsapp-tooltip')).toBeVisible();
+
+    const expectedUrl = `https://wa.me/918010608406?text=${encodeURIComponent(expectedMessage)}`;
+    let requestedUrl: string | undefined;
+    await page.context().route('https://wa.me/**', async (route) => {
+      requestedUrl = route.request().url();
+      await route.fulfill({
+        status: 200,
+        contentType: 'text/html',
+        body: 'Click to Chat smoke test',
+      });
+    });
+    const popupPromise = page.waitForEvent('popup');
+    await link.click();
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL(expectedUrl);
+    expect(requestedUrl).toBe(expectedUrl);
+    await popup.close();
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(link).toBeVisible();
+    const desktopPopupPromise = page.waitForEvent('popup');
+    await link.click();
+    const desktopPopup = await desktopPopupPromise;
+    await expect(desktopPopup).toHaveURL(expectedUrl);
+    expect(requestedUrl).toBe(expectedUrl);
+    await desktopPopup.close();
   },
 );
 
