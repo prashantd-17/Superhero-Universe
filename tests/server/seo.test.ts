@@ -24,7 +24,13 @@ test('sitemap includes every movie/series and real character slug, with absolute
   assert.ok(urls.length > 900);
   for (const movie of CURATED_MOVIES)
     assert.ok(urls.includes(`${origin}/movies/${movie.slug}`), movie.slug);
-  for (const path of ['/series', '/universes/marvel', '/universes/dc', '/characters/69-batman'])
+  for (const path of [
+    '/series',
+    '/universes/marvel',
+    '/universes/dc',
+    '/characters/69-batman',
+    '/contact',
+  ])
     assert.ok(urls.includes(`${origin}${path}`));
   assert.ok(urls.every((url) => new URL(url).origin === origin));
 });

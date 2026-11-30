@@ -27,6 +27,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280]) {
       '/lore',
       '/battle-arena',
       '/instagram',
+      '/contact',
     ]) {
       await page.goto(path, { waitUntil: 'networkidle' });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(

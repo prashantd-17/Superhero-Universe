@@ -1,69 +1,31 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { APP_CONFIG } from '../../../core/config/app-config';
 
-/**
- * Site footer — brand block, nav columns, and a contact/newsletter band.
- *
- * The contact form posts to FormSubmit.co which forwards submissions to
- * dprash77@gmail.com without a backend. The owner clicks an activation email
- * on the first submission; after that every message lands in their inbox.
- */
+/** Site footer — brand block, navigation columns, and a contact call to action. */
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer class="footer">
       <div class="container">
-        <!-- Contact / Newsletter band -->
-        <section class="newsletter" aria-labelledby="newsletter-title">
-          <div class="newsletter-copy">
-            <p class="kicker">Stay in the loop</p>
-            <h2 id="newsletter-title" class="newsletter-title">Join the signal</h2>
-            <p class="newsletter-sub">
-              Drop your email and a message — questions, feedback, collabs or a hero
-              you want profiled. I read every note.
+        <!-- Direct contact band -->
+        <section class="contact-band" aria-labelledby="footer-contact-title">
+          <div class="contact-band-copy">
+            <p class="kicker">Partnerships &amp; conversation</p>
+            <h2 id="footer-contact-title" class="contact-band-title">Let’s build something heroic.</h2>
+            <p class="contact-band-sub">
+              For brand collaborations, sponsorships, community ideas or anything on your mind,
+              open a direct line to The Superhero Universe.
             </p>
           </div>
-          <form
-            class="newsletter-form"
-            action="https://formsubmit.co/dprash77@gmail.com"
-            method="POST"
-          >
-            <input type="hidden" name="_subject" value="New message from The Superhero Universe" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value="https://superhero-universe.onrender.com/instagram" />
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-
-            <label class="field">
-              <span class="sr-only">Your email</span>
-              <input
-                type="email"
-                name="email"
-                placeholder="your@email.com"
-                [(ngModel)]="email"
-                [ngModelOptions]="{ standalone: true }"
-                required
-                autocomplete="email"
-              />
-            </label>
-            <label class="field field-message">
-              <span class="sr-only">Your message</span>
-              <textarea
-                name="message"
-                rows="2"
-                placeholder="Say hello, request a character, share feedback…"
-                [(ngModel)]="message"
-                [ngModelOptions]="{ standalone: true }"
-                required
-              ></textarea>
-            </label>
-            <button type="submit" class="btn btn-primary">Send message</button>
-            <p class="newsletter-hint">No spam — one reply per message, straight to my inbox.</p>
-          </form>
+          <div class="contact-band-action">
+            <span class="contact-tags">BRAND COLLABS <span aria-hidden="true">/</span> SPONSORSHIPS <span aria-hidden="true">/</span> COMMUNITY</span>
+            <a class="btn btn-primary" routerLink="/contact">
+              Get in touch <span aria-hidden="true">&#8594;</span>
+            </a>
+          </div>
         </section>
 
         <div class="grid">
@@ -117,6 +79,7 @@ import { APP_CONFIG } from '../../../core/config/app-config';
             <a [href]="config.brand.instagramUrl" target="_blank" rel="noopener noreferrer">
               Instagram
             </a>
+            <a routerLink="/contact">Contact &amp; collaborations</a>
             <span class="muted">{{ config.brand.followersLabel }} fans and growing</span>
           </nav>
         </div>
@@ -137,7 +100,7 @@ import { APP_CONFIG } from '../../../core/config/app-config';
       margin-top: var(--section-pad-y, 3rem);
     }
 
-    .newsletter {
+    .contact-band {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.25rem;
@@ -146,16 +109,16 @@ import { APP_CONFIG } from '../../../core/config/app-config';
     }
 
     @media (min-width: 900px) {
-      .newsletter {
+      .contact-band {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
         align-items: center;
         gap: 2.5rem;
       }
     }
 
-    .newsletter-copy .kicker { margin-bottom: 0.6rem; }
+    .contact-band-copy .kicker { margin-bottom: 0.6rem; }
 
-    .newsletter-title {
+    .contact-band-title {
       font-family: var(--font-display);
       font-weight: 800;
       font-size: clamp(1.35rem, 3vw, 1.9rem);
@@ -164,7 +127,7 @@ import { APP_CONFIG } from '../../../core/config/app-config';
       margin: 0 0 0.5rem;
     }
 
-    .newsletter-sub {
+    .contact-band-sub {
       color: var(--text-1);
       font-size: 0.92rem;
       line-height: 1.6;
@@ -172,53 +135,23 @@ import { APP_CONFIG } from '../../../core/config/app-config';
       max-width: 44ch;
     }
 
-    .newsletter-form {
-      display: grid;
-      gap: 0.65rem;
+    .contact-band-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.9rem;
     }
 
-    @media (min-width: 600px) {
-      .newsletter-form { grid-template-columns: 1fr 1fr; }
-      .field-message,
-      .newsletter-form .btn,
-      .newsletter-hint { grid-column: 1 / -1; }
-    }
-
-    .field { display: block; }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      border: 1px solid var(--panel-border);
-      background: rgba(10, 14, 22, 0.7);
-      color: var(--text-0);
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      resize: vertical;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .field textarea { min-height: 70px; line-height: 1.5; }
-
-    .field input::placeholder,
-    .field textarea::placeholder { color: var(--text-2); }
-
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: rgba(56, 225, 255, 0.55);
-      box-shadow: 0 0 0 3px rgba(56, 225, 255, 0.15);
-    }
-
-    .newsletter-form .btn { justify-self: start; min-width: 180px; }
-
-    .newsletter-hint {
+    .contact-tags {
       color: var(--text-2);
-      font-size: 0.78rem;
-      margin: 0;
+      font-family: var(--font-ui);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
     }
+
+    .contact-tags span { color: var(--marvel); padding-inline: 0.25rem; }
+    .contact-band-action .btn { min-width: 190px; }
 
     .grid {
       display: grid;
@@ -331,6 +264,4 @@ import { APP_CONFIG } from '../../../core/config/app-config';
 export class FooterComponent {
   protected readonly config = inject(APP_CONFIG);
   protected readonly year = new Date().getFullYear();
-  protected email = '';
-  protected message = '';
 }

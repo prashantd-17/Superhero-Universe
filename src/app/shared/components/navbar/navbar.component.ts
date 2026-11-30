@@ -162,6 +162,9 @@ interface NavLink {
             {{ link.label }}
           </a>
         }
+        <a class="drawer-link" routerLink="/contact" routerLinkActive="active" (click)="closeMobile()">
+          Contact &amp; collaborations
+        </a>
       </div>
 
       <a
