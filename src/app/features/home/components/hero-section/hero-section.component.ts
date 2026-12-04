@@ -13,6 +13,7 @@ import { APP_CONFIG } from '../../../../core/config/app-config';
 import { AssetService } from '../../../../core/services/asset/asset.service';
 import { CharacterService } from '../../../../core/services/character/character-service';
 import { TrackDirective } from '../../../../shared/directives/track.directive';
+import { Superhero } from '../../../../core/models/superhero';
 
 /**
  * Cinematic hero: background artwork + drifting grid + light sparks,
@@ -85,6 +86,16 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
             <span>Universes</span>
           </div>
         </div>
+      </div>
+
+      <div class="hero-character-stage" aria-hidden="true">
+        @for (hero of heroCharacters; track hero.slug; let i = $index) {
+          <div class="hero-character" [class.hero-character-primary]="i === 0">
+            <img [src]="hero.image" alt="" [style.--portrait-index]="i" loading="eager" decoding="async" />
+            <span class="character-name">{{ hero.name }}</span>
+          </div>
+        }
+        <span class="stage-caption">ICONIC. UNSTOPPABLE. LEGENDARY.</span>
       </div>
 
       <div class="hero-bottomline" aria-hidden="true"><span>DISCOVER THE UNKNOWN</span><span>SCROLL TO EXPLORE ↓</span></div>
@@ -254,7 +265,7 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
     }
     .hero-content {
       z-index: 2;
-      padding-block: clamp(8rem, 14vh, 11rem) clamp(7rem, 12vh, 9rem);
+      padding-block: clamp(5.5rem, 8vh, 7rem) clamp(5.5rem, 8vh, 7rem);
       max-width: 1440px;
     }
     .hero-overline {
@@ -306,6 +317,34 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
       backdrop-filter: blur(10px);
     }
     .stat strong { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+    .hero-character-stage {
+      position: absolute; z-index: 1; inset: 0 1.5% 0 47%;
+      pointer-events: none; overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, black 16%, black 88%, transparent 100%);
+    }
+    .hero-character {
+      position: absolute; inset: 8% 0 0;
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; transform: translate3d(0, 7%, 0) scale(.94);
+      animation: portrait-arrive 1.25s var(--ease-cinematic) calc(.28s + var(--portrait-index) * .16s) forwards;
+    }
+    .hero-character img {
+      display: block; width: min(52%, 27rem); height: 88%;
+      object-fit: contain; object-position: center bottom;
+      filter: drop-shadow(0 22px 45px rgba(0,0,0,.62));
+      transform: translate3d(0, calc(var(--portrait-index) * -8px), 0);
+    }
+    .hero-character-primary { z-index: 2; }
+    .hero-character-primary img { width: min(66%, 34rem); height: 96%; }
+    .hero-character:nth-child(2) { z-index: 1; margin-left: -23%; }
+    .hero-character:nth-child(3) { z-index: 0; margin-left: 23%; }
+    .character-name { position: absolute; bottom: 12%; color: rgba(244,240,231,.72); font-size: .58rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .stage-caption { position: absolute; right: 7%; bottom: 5.5rem; color: rgba(244,240,231,.38); font-size: .52rem; font-weight: 800; letter-spacing: .22em; writing-mode: vertical-rl; }
+    @keyframes portrait-arrive { to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
+    @supports (animation-timeline: view()) {
+      .hero-character-stage { animation: stage-drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+      @keyframes stage-drift { to { transform: translate3d(0, 12%, 0) scale(.9); opacity: .45; } }
+    }
     .hero-atmosphere {
       position: absolute; z-index: 0; inset: 0 0 0 42%;
       pointer-events: none; overflow: hidden;
@@ -375,7 +414,14 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
           linear-gradient(90deg, rgba(9,10,12,.35), transparent);
       }
       .grid-overlay { opacity: .1; }
-      .hero-content { padding-block: 8rem 5.5rem; }
+      .hero-content { padding-block: 6.5rem 5rem; }
+      .hero-cta { display: grid; grid-template-columns: 1fr; width: min(100%, 25rem); gap: .7rem; margin-inline: 0; }
+      .hero-cta .btn { width: 100%; min-height: 3.25rem; justify-content: center; text-align: center; }
+      .hero-character-stage { inset: 0; opacity: .34; mask-image: linear-gradient(180deg, black, transparent 78%); }
+      .hero-character { inset: 0 0 27%; }
+      .hero-character img { width: 45%; height: 70%; }
+      .hero-character-primary img { width: 58%; height: 78%; }
+      .character-name, .stage-caption { display: none; }
       .line-big { font-size: clamp(3.1rem, 15vw, 5.4rem); }
       .hero-sub { max-width: 38ch; }
       .hero-cta { gap: .6rem; }
@@ -385,7 +431,8 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
       .stat-sep { height: 28px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .scroll-cue, .bg, .signal-dot, .orbit, .orbit-core, .line-big { animation: none !important; }
+      .scroll-cue, .bg, .signal-dot, .orbit, .orbit-core, .line-big, .hero-character { animation: none !important; }
+      .hero-character { opacity: .7; transform: none; }
       .bg { transform: none; }
     }
 `,
@@ -399,6 +446,7 @@ export class HeroSectionComponent {
 
   protected readonly bg = this.asset.url('images/hero-bg.jpg');
   protected characterCount: number | null = null;
+  protected heroCharacters: Superhero[] = [];
 
   constructor() {
     // Data loads in the browser only (SSR renders the "Scanning…" state).
@@ -410,6 +458,11 @@ export class HeroSectionComponent {
           .subscribe({
             next: (heroes) => {
               this.characterCount = heroes.length > 0 ? heroes.length : null;
+              const featured = ['Batman', 'Spider-Man', 'Superman'];
+              this.heroCharacters = featured
+                .map((name) => heroes.find((hero) => hero.name === name && !!hero.image))
+                .filter((hero): hero is Superhero => !!hero)
+                .slice(0, 3);
             },
             error: () => undefined,
           });
