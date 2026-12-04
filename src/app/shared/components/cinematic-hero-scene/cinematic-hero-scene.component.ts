@@ -48,8 +48,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     .scene-canvas { display: block; outline: 0; }
     .scene-vignette {
       background:
-        linear-gradient(90deg, #08090b 0%, rgba(8,9,11,.98) 27%, rgba(8,9,11,.74) 48%, rgba(8,9,11,.1) 78%, rgba(8,9,11,.2) 100%),
-        linear-gradient(0deg, #08090b 0%, transparent 24%, rgba(8,9,11,.18) 100%);
+        linear-gradient(90deg, #08090b 0%, rgba(8,9,11,.96) 24%, rgba(8,9,11,.58) 43%, rgba(8,9,11,.02) 68%, rgba(8,9,11,.04) 100%),
+        linear-gradient(0deg, #08090b 0%, transparent 18%, rgba(8,9,11,.08) 100%);
     }
     .scene-grain {
       opacity: .09;
@@ -116,15 +116,16 @@ export class CinematicHeroSceneComponent {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 1.15 : 1.6));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.38;
 
     this.scene = new THREE.Scene();
     const sceneColor = this.sceneTheme === 'stark' ? 0x080a10 : 0x080a10;
     this.scene.background = new THREE.Color(sceneColor);
     this.scene.fog = new THREE.FogExp2(sceneColor, 0.035);
-    this.camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    this.camera.position.set(0.2, 2.2, 10.5);
-    this.camera.lookAt(0.9, 1.45, 0);
+    this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    // Frame the complete character at a closer, editorial portrait distance.
+    this.camera.position.set(1.45, 2.55, 8.6);
+    this.camera.lookAt(1.55, 2.45, 0);
 
     this.buildGothamEnvironment();
     this.resize();
@@ -159,14 +160,14 @@ export class CinematicHeroSceneComponent {
 
   private buildGothamEnvironment(): void {
     const scene = this.scene!;
-    const ambient = new THREE.HemisphereLight(this.sceneTheme === 'stark' ? 0xd7dce8 : 0x9ab8d8, 0x090b11, 1.35);
+    const ambient = new THREE.HemisphereLight(this.sceneTheme === 'stark' ? 0xe8edf8 : 0x9ab8d8, 0x171923, 2.0);
     scene.add(ambient);
 
-    const moon = new THREE.DirectionalLight(this.sceneTheme === 'stark' ? 0xffd29a : 0x9ab9e5, 2.2);
+    const moon = new THREE.DirectionalLight(this.sceneTheme === 'stark' ? 0xffd7ad : 0xb4d0f5, 3.4);
     moon.position.set(-4, 8, 5);
     scene.add(moon);
 
-    const rim = new THREE.SpotLight(this.sceneTheme === 'stark' ? 0xff6b32 : 0xd8b879, 85, 24, Math.PI / 5, 0.65, 1.2);
+    const rim = new THREE.SpotLight(this.sceneTheme === 'stark' ? 0xff783d : 0xe0c28b, 115, 30, Math.PI / 4.5, 0.55, 1.1);
     rim.position.set(4.5, 7, 4);
     rim.target.position.set(1.2, 1.7, 0);
     scene.add(rim, rim.target);
@@ -238,9 +239,10 @@ export class CinematicHeroSceneComponent {
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const maxDimension = Math.max(size.x, size.y, size.z) || 1;
-    model.scale.setScalar(3.65 / maxDimension);
-    model.position.set(-center.x * model.scale.x + 1.45, -box.min.y * model.scale.y, -center.z * model.scale.z);
-    model.rotation.y = this.sceneTheme === 'stark' ? -0.32 : -0.12;
+    model.scale.setScalar(5.0 / maxDimension);
+    // Keep the full-body model grounded and position it beside—not behind—the headline.
+    model.position.set(-center.x * model.scale.x + 2.05, -box.min.y * model.scale.y, -center.z * model.scale.z);
+    model.rotation.set(0, this.sceneTheme === 'stark' ? -0.18 : -0.08, 0);
 
     model.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
@@ -310,9 +312,11 @@ export class CinematicHeroSceneComponent {
     const height = canvas.clientHeight || canvas.parentElement?.clientHeight || window.innerHeight;
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / Math.max(1, height);
-    this.camera.position.x = width < 760 ? 0.15 : 0.2;
-    this.camera.position.z = width < 760 ? 12.5 : 10.5;
-    this.camera.fov = width < 760 ? 42 : 34;
+    this.camera.position.x = width < 760 ? 1.75 : 1.45;
+    this.camera.position.y = width < 760 ? 2.75 : 2.55;
+    this.camera.position.z = width < 760 ? 10.2 : 8.6;
+    this.camera.fov = width < 760 ? 43 : 38;
+    this.camera.lookAt(width < 760 ? 1.85 : 1.55, width < 760 ? 2.55 : 2.45, 0);
     this.camera.updateProjectionMatrix();
   }
 
