@@ -400,7 +400,7 @@ import { Superhero } from '../../../../core/models/superhero';
     @keyframes orbit-turn { to { rotate: 360deg; } }
     @keyframes core-breathe { 50% { opacity: .45; transform: translate(-50%,-50%) scale(1.18); } }
     @media (max-width: 700px) {
-      .hero { min-height: 820px; align-items: flex-end; }
+      .hero { min-height: min(92svh, 760px); align-items: flex-end; }
       .hero-atmosphere { inset: 0; opacity: .45; }
       .orbit { left: 72%; width: 85vw; }
       .orbit-two { width: 110vw; }
@@ -433,6 +433,7 @@ import { Superhero } from '../../../../core/models/superhero';
     @media (prefers-reduced-motion: reduce) {
       .scroll-cue, .bg, .signal-dot, .orbit, .orbit-core, .line-big, .hero-character { animation: none !important; }
       .hero-character { opacity: .7; transform: none; }
+      .hero-character-stage { animation: none !important; transform: none !important; }
       .bg { transform: none; }
     }
 `,
