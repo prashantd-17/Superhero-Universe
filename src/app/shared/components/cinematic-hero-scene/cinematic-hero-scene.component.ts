@@ -85,7 +85,7 @@ export class CinematicHeroSceneComponent {
   private clock = new THREE.Clock();
   private resizeObserver?: ResizeObserver;
   private scrollCleanup?: () => void;
-  private frame = 0;
+  private characterBaseY = 0;
   private reducedMotion = false;
   private destroyed = false;
 
@@ -139,6 +139,7 @@ export class CinematicHeroSceneComponent {
       }
       this.character = gltf.scene;
       this.prepareCharacter(this.character);
+      this.characterBaseY = this.character.position.y;
       this.scene.add(this.character);
 
       if (gltf.animations.length) {
@@ -287,7 +288,7 @@ export class CinematicHeroSceneComponent {
     this.mixer?.update(delta);
     if (this.character && !this.mixer && !this.reducedMotion) {
       const elapsed = this.clock.elapsedTime;
-      this.character.position.y += Math.sin(elapsed * 1.1) * 0.0008;
+      this.character.position.y = this.characterBaseY + Math.sin(elapsed * 1.1) * 0.035;
       this.character.rotation.z = Math.sin(elapsed * 0.48) * 0.012;
     }
     const rain = this.scene.getObjectByName('gotham-rain') as THREE.Points | undefined;
