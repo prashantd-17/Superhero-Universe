@@ -265,7 +265,7 @@ import {
       font-family: var(--font-display);
       font-weight: 800;
       font-size: clamp(1.9rem, 4.5vw, 3rem);
-      letter-spacing: 0.03em;
+      letter-spacing: -0.04em;
       margin: 0.4rem 0 0.5rem;
     }
     .subtitle {
@@ -307,8 +307,8 @@ import {
       align-items: center;
       gap: 0.6rem;
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      background: rgba(148, 163, 184, 0.07);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.035);
       padding: 0.8rem 1rem;
     }
     .search:focus-within {
