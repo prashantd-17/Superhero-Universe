@@ -183,7 +183,7 @@ import { MovieCardComponent } from '../../shared/components/movie-card/movie-car
     .poster {
       position: relative;
       aspect-ratio: 2 / 3;
-      border-radius: 14px;
+      border-radius: 5px;
       border: 1px solid var(--panel-border);
       overflow: hidden;
     }
