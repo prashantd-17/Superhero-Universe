@@ -197,7 +197,7 @@ export class PageCharacterStageComponent {
       import('gsap/ScrollTrigger'),
     ]);
     gsap.registerPlugin(ScrollTrigger);
-    const root = this.host.nativeElement;
+    const root: HTMLElement = this.host.nativeElement;
     const mm = gsap.matchMedia(root);
     mm.add(
       {
