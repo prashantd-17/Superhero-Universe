@@ -12,7 +12,6 @@ import { isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { APP_CONFIG } from '../../../../core/config/app-config';
-import { AssetService } from '../../../../core/services/asset/asset.service';
 import { CharacterService } from '../../../../core/services/character/character-service';
 import { TrackDirective } from '../../../../shared/directives/track.directive';
 import { CinematicHeroSceneComponent } from '../../../../shared/components/cinematic-hero-scene/cinematic-hero-scene.component';
@@ -28,7 +27,6 @@ import { CinematicHeroSceneComponent } from '../../../../shared/components/cinem
   template: `
     <section class="hero" #heroRoot>
       <app-cinematic-hero-scene />
-      <div class="bg" [style.background-image]="'url(' + bg + ')'"></div>
       <div class="bg-fade" aria-hidden="true"></div>
       <div class="grid-overlay" aria-hidden="true"></div>
       <div class="hero-atmosphere" aria-hidden="true">
@@ -310,30 +308,6 @@ import { CinematicHeroSceneComponent } from '../../../../shared/components/cinem
       backdrop-filter: blur(10px);
     }
     .stat strong { font-size: clamp(1.25rem, 2vw, 1.65rem); }
-    .hero-character-stage {
-      position: absolute; z-index: 1; inset: 0 1.5% 0 47%;
-      pointer-events: none; overflow: hidden;
-      mask-image: linear-gradient(90deg, transparent 0%, black 16%, black 88%, transparent 100%);
-    }
-    .hero-character {
-      position: absolute; inset: 8% 0 0;
-      display: flex; align-items: flex-end; justify-content: center;
-      opacity: 0; transform: translate3d(0, 7%, 0) scale(.94);
-      animation: portrait-arrive 1.25s var(--ease-cinematic) calc(.28s + var(--portrait-index) * .16s) forwards;
-    }
-    .hero-character img {
-      display: block; width: min(52%, 27rem); height: 88%;
-      object-fit: contain; object-position: center bottom;
-      filter: drop-shadow(0 22px 45px rgba(0,0,0,.62));
-      transform: translate3d(0, calc(var(--portrait-index) * -8px), 0);
-    }
-    .hero-character-primary { z-index: 2; }
-    .hero-character-primary img { width: min(66%, 34rem); height: 96%; }
-    .hero-character:nth-child(2) { z-index: 1; margin-left: -23%; }
-    .hero-character:nth-child(3) { z-index: 0; margin-left: 23%; }
-    .character-name { position: absolute; bottom: 12%; color: rgba(244,240,231,.72); font-size: .58rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
-    .stage-caption { position: absolute; right: 7%; bottom: 5.5rem; color: rgba(244,240,231,.38); font-size: .52rem; font-weight: 800; letter-spacing: .22em; writing-mode: vertical-rl; }
-    @keyframes portrait-arrive { to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
     .hero-atmosphere {
       position: absolute; z-index: 0; inset: 0 0 0 42%;
       pointer-events: none; overflow: hidden;
@@ -406,11 +380,6 @@ import { CinematicHeroSceneComponent } from '../../../../shared/components/cinem
       .hero-content { padding-block: 3.25rem 4.25rem; }
       .hero-cta { display: grid; grid-template-columns: 1fr; width: min(100%, 25rem); gap: .7rem; margin-inline: 0; }
       .hero-cta .btn { width: 100%; min-height: 3.25rem; justify-content: center; text-align: center; }
-      .hero-character-stage { inset: 0; opacity: .34; mask-image: linear-gradient(180deg, black, transparent 78%); }
-      .hero-character { inset: 0 0 27%; }
-      .hero-character img { width: 45%; height: 70%; }
-      .hero-character-primary img { width: 58%; height: 78%; }
-      .character-name, .stage-caption { display: none; }
       .line-big { font-size: clamp(3.1rem, 15vw, 5.4rem); }
       .hero-sub { max-width: 38ch; }
       .hero-cta { gap: .6rem; }
@@ -420,16 +389,13 @@ import { CinematicHeroSceneComponent } from '../../../../shared/components/cinem
       .stat-sep { height: 28px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .scroll-cue, .bg, .signal-dot, .orbit, .orbit-core, .line-big, .hero-character { animation: none !important; }
-      .hero-character { opacity: .7; transform: none; }
-      .hero-character-stage { animation: none !important; transform: none !important; }
+      .scroll-cue, .bg, .signal-dot, .orbit, .orbit-core, .line-big { animation: none !important; }
       .bg { transform: none; }
     }
 `,
 })
 export class HeroSectionComponent {
   protected readonly config = inject(APP_CONFIG);
-  private readonly asset = inject(AssetService);
   private readonly characters = inject(CharacterService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
@@ -437,7 +403,6 @@ export class HeroSectionComponent {
   private readonly cdr = inject(ChangeDetectorRef);
   private motionCleanup: (() => void) | null = null;
 
-  protected readonly bg = this.asset.url('images/hero-bg.jpg');
   protected characterCount: number | null = null;
 
   constructor() {
