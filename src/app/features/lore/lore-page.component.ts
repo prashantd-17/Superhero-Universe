@@ -134,7 +134,7 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
       font-family: var(--font-display);
       font-weight: 800;
       font-size: clamp(1.9rem, 4.5vw, 3rem);
-      letter-spacing: 0.03em;
+      letter-spacing: -0.04em;
       margin: 0.4rem 0 0.5rem;
     }
 
@@ -177,7 +177,7 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
       gap: 0.5rem;
       padding: 1.25rem 1.25rem 1.35rem;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
+      border-radius: 5px;
       background: rgba(10, 14, 22, 0.55);
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
@@ -246,7 +246,7 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
     .cosmic-card {
       padding: 1.1rem 1.15rem 1.2rem;
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
+      border-radius: 5px;
       background:
         radial-gradient(120% 100% at 50% 0%, rgba(168, 85, 247, 0.08), transparent 60%),
         rgba(10, 14, 22, 0.5);
@@ -358,7 +358,7 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
       border-radius: 50%;
       background: var(--bg-0);
       border: 2px solid var(--accent);
-      box-shadow: 0 0 12px rgba(56, 225, 255, 0.5);
+      box-shadow: 0 0 12px rgba(213, 180, 119, 0.5);
     }
 
     .tl-card {
@@ -368,7 +368,7 @@ type LoreFilter = 'all' | 'marvel' | 'dc' | 'cosmic';
       width: 100%;
       padding: 0.9rem 1rem;
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
+      border-radius: 4px;
       background: rgba(10, 14, 22, 0.55);
       text-align: left;
     }
