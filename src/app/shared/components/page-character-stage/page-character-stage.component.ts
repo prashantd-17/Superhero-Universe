@@ -148,6 +148,7 @@ export class PageCharacterStageComponent {
     const section = parts[0] ?? 'home';
     const primary = new Map<string, string>([
       ['characters', 'Batman'],
+      ['battle-arena', 'Batman'],
       ['movies', 'Iron Man'],
       ['lore', 'Doctor Strange'],
       ['products', 'Black Panther'],
@@ -156,6 +157,7 @@ export class PageCharacterStageComponent {
     ]);
     const secondary = new Map<string, string>([
       ['characters', 'Spider-Man'],
+      ['battle-arena', 'Captain America'],
       ['movies', 'Captain America'],
       ['lore', 'Thor'],
       ['products', 'Iron Man'],
@@ -163,9 +165,9 @@ export class PageCharacterStageComponent {
       ['contact', 'Superman'],
     ]);
 
-    // The homepage has its own dedicated hero composition; the battle arena
-    // already displays the two selected fighters at full prominence.
-    if (!section || section === 'home' || section === 'battle-arena') {
+    // The homepage has its own dedicated hero composition. Every archive route,
+    // including the arena, gets its own atmospheric character pairing.
+    if (!section || section === 'home') {
       this.motionCleanup?.();
       this.motionCleanup = null;
       this.featured = [];
