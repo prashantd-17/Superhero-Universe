@@ -3,16 +3,18 @@ import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { FloatingWhatsAppComponent } from './shared/components/floating-whatsapp/floating-whatsapp.component';
+import { PageCharacterStageComponent } from './shared/components/page-character-stage/page-character-stage.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent, FooterComponent, FloatingWhatsAppComponent],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent, FloatingWhatsAppComponent, PageCharacterStageComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <app-navbar />
     <main id="main-content" class="page-main">
-      <router-outlet />
+      <app-page-character-stage />
+      <div class="route-content"><router-outlet /></div>
     </main>
     <app-footer />
     <app-floating-whatsapp />
@@ -45,8 +47,13 @@ import { FloatingWhatsAppComponent } from './shared/components/floating-whatsapp
       flex-direction: column;
     }
 
-    .page-main > * {
+    .page-main { position: relative; isolation: isolate; overflow: clip; }
+
+    .page-main > .route-content {
+      position: relative;
+      z-index: 1;
       width: 100%;
+      min-width: 0;
     }
   `,
 })
