@@ -70,113 +70,86 @@ interface ExploreCard {
   styles: `
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+      border-top: 1px solid var(--panel-border);
+      border-left: 1px solid var(--panel-border);
     }
-
-    @media (min-width: 768px) {
-      .grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.1rem;
-      }
-    }
-
-    @media (min-width: 1100px) {
-      .grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
     .tile {
-      --tile-accent: #38e1ff;
+      --tile-accent: #d5b477;
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
-      min-height: 190px;
-      padding: 1.1rem 1rem 1.2rem;
-      border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      background: rgba(10, 14, 22, 0.55);
+      gap: 1.1rem;
+      min-height: 205px;
+      padding: clamp(1.1rem, 2vw, 1.6rem);
+      border: 0;
+      border-right: 1px solid var(--panel-border);
+      border-bottom: 1px solid var(--panel-border);
+      border-radius: 0;
+      background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 72%);
       color: var(--text-0);
       text-decoration: none;
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: background 220ms ease, transform 220ms ease;
     }
-
     .tile::before {
       content: '';
       position: absolute;
-      inset: 0 auto 0 0;
-      width: 2px;
+      inset: auto 0 0;
+      height: 2px;
       background: var(--tile-accent);
-      opacity: 0.55;
-      transition: opacity 0.25s ease;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 260ms ease;
     }
-
-    .tile:hover,
-    .tile:focus-visible {
-      transform: translateY(-4px);
-      border-color: color-mix(in srgb, var(--tile-accent) 45%, transparent);
-      box-shadow: 0 16px 34px -18px color-mix(in srgb, var(--tile-accent) 45%, transparent);
+    .tile:hover, .tile:focus-visible {
+      z-index: 1;
+      background: linear-gradient(145deg, rgba(213,180,119,.10), rgba(255,255,255,.015) 70%);
+      transform: translateY(-2px);
+      box-shadow: none;
     }
-
-    .tile:hover::before {
-      opacity: 1;
-    }
-
+    .tile:hover::before, .tile:focus-visible::before { transform: scaleX(1); }
     .icon {
       color: var(--tile-accent);
-      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--tile-accent) 55%, transparent));
+      filter: none;
+      opacity: .92;
     }
-
-    .body {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      flex: 1;
-    }
-
+    .body { display: flex; flex-direction: column; gap: .45rem; flex: 1; }
     .title {
+      color: #f4f1eb;
       font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.98rem;
-      letter-spacing: 0.05em;
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -.035em;
       text-transform: uppercase;
     }
-
-    .desc {
-      color: var(--text-1);
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-
+    .desc { color: var(--text-2); font-size: .84rem; line-height: 1.55; }
     .enter {
       margin-top: auto;
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
       color: var(--tile-accent);
-      opacity: 0.75;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      font-family: var(--font-body);
+      font-size: .66rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      opacity: .85;
+      transition: opacity 180ms ease, transform 180ms ease;
     }
-
-    .enter i {
-      font-style: normal;
-      display: inline-block;
-      transition: transform 0.2s ease;
+    .enter i { display: inline-block; font-style: normal; transition: transform 180ms ease; }
+    .tile:hover .enter { opacity: 1; }
+    .tile:hover .enter i { transform: translateX(5px); }
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-
-    .tile:hover .enter {
-      opacity: 1;
+    @media (min-width: 1100px) {
+      .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
-
-    .tile:hover .enter i {
-      transform: translateX(4px);
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: 1fr; }
+      .tile { min-height: 160px; }
     }
-  `,
+`,
 })
 export class ExploreGridComponent {
   protected readonly cards: readonly ExploreCard[] = [
@@ -185,7 +158,7 @@ export class ExploreGridComponent {
       title: 'Characters',
       desc: '560+ hero & villain files, searchable.',
       link: '/characters',
-      accent: '#38e1ff',
+      accent: '#d5b477',
       icon: 'mask',
     },
     {
@@ -193,7 +166,7 @@ export class ExploreGridComponent {
       title: 'Movies & TV',
       desc: 'The cinematic multiverse, one shelf.',
       link: '/movies',
-      accent: '#ff3d4e',
+      accent: '#e44743',
       icon: 'film',
     },
     {
@@ -201,7 +174,7 @@ export class ExploreGridComponent {
       title: 'Comics & Lore',
       desc: 'Story arcs, cosmic entities, timelines.',
       link: '/lore',
-      accent: '#2f7cff',
+      accent: '#4d79c8',
       icon: 'book',
     },
     {
@@ -209,7 +182,7 @@ export class ExploreGridComponent {
       title: 'Battle Arena',
       desc: 'Pit any two characters. Run the numbers.',
       link: '/battle-arena',
-      accent: '#a855f7',
+      accent: '#b7a58a',
       icon: 'bolt',
     },
     // {
