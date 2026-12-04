@@ -33,7 +33,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     :host {
       position: absolute;
       z-index: 1;
-      inset: 0;
+      inset: 0 0 0 38%;
       display: block;
       overflow: hidden;
       pointer-events: none;
@@ -48,8 +48,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     .scene-canvas { display: block; outline: 0; }
     .scene-vignette {
       background:
-        linear-gradient(90deg, #08090b 0%, rgba(8,9,11,.96) 24%, rgba(8,9,11,.58) 43%, rgba(8,9,11,.02) 68%, rgba(8,9,11,.04) 100%),
-        linear-gradient(0deg, #08090b 0%, transparent 18%, rgba(8,9,11,.08) 100%);
+        linear-gradient(90deg, rgba(8,9,11,.86) 0%, rgba(8,9,11,.34) 20%, rgba(8,9,11,.04) 48%, transparent 100%),
+        linear-gradient(0deg, #08090b 0%, transparent 16%, rgba(8,9,11,.04) 100%);
     }
     .scene-grain {
       opacity: .09;
@@ -57,7 +57,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       mix-blend-mode: soft-light;
     }
     @media (max-width: 760px) {
-      :host { inset: 5% -12% 12% 0; opacity: .78; }
+      :host { inset: 0 -8% 28% 12%; opacity: .9; }
       .scene-vignette {
         background:
           linear-gradient(90deg, rgba(8,9,11,.3), rgba(8,9,11,.12) 65%, rgba(8,9,11,.5)),
@@ -122,10 +122,10 @@ export class CinematicHeroSceneComponent {
     const sceneColor = this.sceneTheme === 'stark' ? 0x080a10 : 0x080a10;
     this.scene.background = new THREE.Color(sceneColor);
     this.scene.fog = new THREE.FogExp2(sceneColor, 0.035);
-    this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    // Frame the complete character at a closer, editorial portrait distance.
-    this.camera.position.set(1.45, 2.55, 8.6);
-    this.camera.lookAt(1.55, 2.45, 0);
+    this.camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    // Keep the model in the visual center of the right-hand character stage.
+    this.camera.position.set(2.05, 2.45, 9.25);
+    this.camera.lookAt(2.05, 2.35, 0);
 
     this.buildGothamEnvironment();
     this.resize();
@@ -239,8 +239,8 @@ export class CinematicHeroSceneComponent {
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const maxDimension = Math.max(size.x, size.y, size.z) || 1;
-    model.scale.setScalar(5.0 / maxDimension);
-    // Keep the full-body model grounded and position it beside—not behind—the headline.
+    model.scale.setScalar(4.35 / maxDimension);
+    // Normalize the GLB around its feet and place it inside the right-side stage.
     model.position.set(-center.x * model.scale.x + 2.05, -box.min.y * model.scale.y, -center.z * model.scale.z);
     model.rotation.set(0, this.sceneTheme === 'stark' ? -0.18 : -0.08, 0);
 
@@ -268,7 +268,7 @@ export class CinematicHeroSceneComponent {
     const model = this.character;
     const timeline = gsap.timeline({
       scrollTrigger: {
-        trigger: '.hero',
+        trigger: this.canvasRef.nativeElement.closest('.hero') ?? this.canvasRef.nativeElement,
         start: 'top top',
         end: 'bottom top',
         scrub: 1.2,
@@ -312,11 +312,11 @@ export class CinematicHeroSceneComponent {
     const height = canvas.clientHeight || canvas.parentElement?.clientHeight || window.innerHeight;
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / Math.max(1, height);
-    this.camera.position.x = width < 760 ? 1.75 : 1.45;
-    this.camera.position.y = width < 760 ? 2.75 : 2.55;
-    this.camera.position.z = width < 760 ? 10.2 : 8.6;
-    this.camera.fov = width < 760 ? 43 : 38;
-    this.camera.lookAt(width < 760 ? 1.85 : 1.55, width < 760 ? 2.55 : 2.45, 0);
+    this.camera.position.x = 2.05;
+    this.camera.position.y = width < 760 ? 2.65 : 2.45;
+    this.camera.position.z = width < 760 ? 10.4 : 9.25;
+    this.camera.fov = width < 760 ? 43 : 36;
+    this.camera.lookAt(2.05, width < 760 ? 2.35 : 2.35, 0);
     this.camera.updateProjectionMatrix();
   }
 
