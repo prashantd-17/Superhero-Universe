@@ -468,3 +468,155 @@ a:focus-visible, button:focus-visible { outline-color: var(--gold-bright); }
     .section > app-instagram-cta { animation: none !important; }
   }
 }
+
+
+/* Cinematic treatments for composed homepage modules and interactive features. */
+.section-head { margin-bottom: clamp(1.5rem, 3vw, 2.6rem) !important; }
+.section-head .title-lg {
+  max-width: 18ch;
+  margin-top: .65rem;
+  font-size: clamp(2.1rem, 4.7vw, 4.25rem) !important;
+  line-height: .98;
+  letter-spacing: -.07em !important;
+  text-transform: uppercase;
+}
+.section-head .subtitle {
+  max-width: 58ch;
+  margin-top: .85rem;
+  color: #aaa69d;
+  font-size: .98rem;
+  line-height: 1.75;
+}
+.section-head.center .title-lg { margin-inline: auto; }
+
+.panels { gap: 1px !important; background: rgba(244,240,231,.13); }
+.panels .panel {
+  position: relative;
+  min-height: clamp(290px, 34vw, 440px) !important;
+  padding: clamp(1.5rem, 3vw, 2.8rem) !important;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #121418 !important;
+  transition: filter .4s ease, transform .6s var(--ease-cinematic);
+}
+.panels .panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .8;
+  background: radial-gradient(ellipse at 80% 35%, rgba(255,255,255,.09), transparent 55%);
+  transition: opacity .4s ease, transform .7s var(--ease-cinematic);
+}
+.panels .panel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -8%;
+  bottom: -35%;
+  width: 75%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem rgba(255,255,255,.018), 0 0 0 5rem rgba(255,255,255,.012);
+  transition: transform .9s var(--ease-cinematic);
+}
+.panels .panel:hover::after { transform: scale(1.12) rotate(14deg); }
+.panels .panel-marvel { background: linear-gradient(130deg, #291111, #120e10 68%) !important; }
+.panels .panel-dc { background: linear-gradient(130deg, #101d32, #0d111a 68%) !important; }
+.panels .panel-marvel::before { background: radial-gradient(ellipse at 75% 32%, rgba(228,71,67,.24), transparent 58%); }
+.panels .panel-dc::before { background: radial-gradient(ellipse at 75% 32%, rgba(77,121,200,.25), transparent 58%); }
+.panels .panel-kicker { font-size: .62rem !important; letter-spacing: .24em !important; }
+.panels .panel-name {
+  font-size: clamp(3.6rem, 8vw, 7rem) !important;
+  line-height: .88 !important;
+  letter-spacing: -.09em !important;
+  text-transform: uppercase;
+  text-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+.panels .panel-count { font-size: clamp(1.4rem, 2.6vw, 2rem) !important; }
+.panels .panel-desc { max-width: 38ch; color: rgba(244,240,231,.72) !important; }
+.panels .panel-cta { margin-top: auto; letter-spacing: .16em !important; }
+.panels .vs {
+  z-index: 2;
+  border: 1px solid rgba(215,184,121,.4) !important;
+  background: #090a0c !important;
+  color: var(--gold-bright) !important;
+  box-shadow: 0 0 0 8px rgba(8,9,11,.75), 0 0 35px rgba(215,184,121,.13);
+  animation: vs-breathe 3s ease-in-out infinite;
+}
+@keyframes vs-breathe { 50% { box-shadow: 0 0 0 12px rgba(8,9,11,.45), 0 0 48px rgba(215,184,121,.22); } }
+
+.battle-teaser {
+  min-height: clamp(260px, 33vw, 430px) !important;
+  padding: clamp(1.4rem, 4vw, 3.5rem) !important;
+  border: 1px solid rgba(244,240,231,.16) !important;
+  background:
+    radial-gradient(ellipse at 17% 50%, rgba(77,121,200,.2), transparent 42%),
+    radial-gradient(ellipse at 83% 50%, rgba(228,71,67,.17), transparent 42%),
+    linear-gradient(120deg, #11151d, #111113 50%, #1a1112) !important;
+  transition: border-color .35s ease, transform .45s var(--ease-cinematic);
+}
+.battle-teaser:hover { transform: translateY(-5px); border-color: rgba(215,184,121,.42) !important; }
+.battle-teaser .teaser-name {
+  font-size: clamp(1.6rem, 4vw, 3.4rem) !important;
+  letter-spacing: -.06em !important;
+  text-transform: uppercase;
+}
+.battle-teaser .teaser-vs {
+  color: var(--gold-bright) !important;
+  font-size: clamp(2rem, 5vw, 4rem) !important;
+  text-shadow: 0 0 28px rgba(215,184,121,.3);
+}
+.battle-teaser .teaser-cta { letter-spacing: .16em !important; }
+
+.tl-node .tl-dot { box-shadow: 0 0 0 5px rgba(215,184,121,.08), 0 0 20px rgba(215,184,121,.24); }
+.tl-node:hover .tl-dot { transform: scale(1.35); }
+.tl-node .tl-year { color: var(--gold-bright) !important; }
+.final-cta {
+  min-height: clamp(360px, 48vw, 620px);
+  display: flex;
+  align-items: center;
+  border-block: 1px solid rgba(215,184,121,.18);
+}
+.final-cta-inner { position: relative; z-index: 1; padding-block: 5rem !important; }
+.final-title {
+  max-width: 14ch;
+  font-size: clamp(2.8rem, 7vw, 6.8rem) !important;
+  line-height: .93 !important;
+  letter-spacing: -.075em !important;
+  text-transform: uppercase;
+}
+.final-sub { max-width: 48ch; color: rgba(244,240,231,.75) !important; }
+
+/* Character dossier / movie detail: make the existing data feel like an editorial profile. */
+.detail-hero, .character-hero, .movie-hero, .profile-hero {
+  border-bottom: 1px solid var(--line);
+}
+.detail-panel, .info-panel, .bio-panel, .stats-panel, .detail-card {
+  border-radius: 2px !important;
+  border-color: rgba(244,240,231,.14) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)) !important;
+}
+.fighters { gap: clamp(1rem, 2.5vw, 2.4rem) !important; }
+.fighter-card {
+  overflow: hidden;
+  border: 1px solid rgba(244,240,231,.14) !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #17191d, #0e0f12) !important;
+  box-shadow: 0 22px 50px rgba(0,0,0,.28);
+}
+.fighter-portrait { aspect-ratio: 4 / 5; overflow: hidden; }
+.fighter-name {
+  font-size: clamp(1.5rem, 3vw, 2.6rem) !important;
+  letter-spacing: -.06em !important;
+  text-transform: uppercase;
+}
+.verdict-panel {
+  border: 1px solid rgba(215,184,121,.22) !important;
+  border-radius: 2px !important;
+  background: linear-gradient(145deg, rgba(215,184,121,.07), rgba(255,255,255,.015)) !important;
+}
+.verdict-title { font-size: clamp(1.6rem, 3.5vw, 3rem) !important; letter-spacing: -.06em !important; }
