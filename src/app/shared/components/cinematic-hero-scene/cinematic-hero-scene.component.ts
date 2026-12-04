@@ -14,13 +14,9 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 /**
- * Real-time Gotham scene for the homepage.
- *
- * Place the licensed, optimized Batman GLB at:
- * public/assets/models/batman.glb
- *
- * The scene is initialized only after browser rendering so Angular SSR never
- * touches WebGL, window, ResizeObserver, or the GLTF loader.
+ * Real-time Three.js superhero scene.
+ * Models are loaded lazily from the repository's main-branch asset files via jsDelivr.
+ * Browser-only initialization keeps WebGL and GLTFLoader out of the SSR render pass.
  */
 @Component({
   selector: 'app-cinematic-hero-scene',
