@@ -27,13 +27,21 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
       <div class="bg" [style.background-image]="'url(' + bg + ')'"></div>
       <div class="bg-fade" aria-hidden="true"></div>
       <div class="grid-overlay" aria-hidden="true"></div>
+      <div class="hero-atmosphere" aria-hidden="true">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <span class="orbit-core"></span>
+        <span class="art-index">01 <i>—</i> THE MULTIVERSE</span>
+      </div>
+      <div class="hero-edge" aria-hidden="true"><span>MARVEL</span><i></i><span>DC</span><i></i><span>BEYOND</span></div>
       <div class="sparks" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span>
       </div>
 
       <div class="container hero-content">
-        <p class="kicker kicker-hero">Marvel &times; DC &times; Comics &times; Cinema</p>
+        <p class="kicker kicker-hero"><span class="signal-dot"></span> Marvel &times; DC &times; Comics &times; Cinema</p>
+        <div class="hero-overline"><span>THE DEFINITIVE FAN ARCHIVE</span><span>ISSUE NO. 001</span></div>
         <h1 class="hero-title">
           <span class="line-sm">The</span>
           <span class="line-big">Superhero</span>
@@ -79,6 +87,7 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
         </div>
       </div>
 
+      <div class="hero-bottomline" aria-hidden="true"><span>DISCOVER THE UNKNOWN</span><span>SCROLL TO EXPLORE ↓</span></div>
       <a class="scroll-cue" href="#explore" aria-label="Scroll to explore">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
           <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -219,8 +228,146 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
       0%, 100% { transform: translate(-50%, 0); }
       50% { transform: translate(-50%, 7px); }
     }
+    .hero {
+      min-height: min(94svh, 960px);
+      border-bottom: 1px solid rgba(215,184,121,.22);
+      background: #08090b;
+    }
+    .bg {
+      background-position: 58% 34%;
+      filter: saturate(.82) contrast(1.12);
+      transform: scale(1.075);
+      animation: hero-drift 24s ease-in-out infinite alternate;
+    }
+    .bg-fade {
+      background:
+        linear-gradient(90deg, rgba(7,8,10,.98) 0%, rgba(7,8,10,.88) 32%, rgba(7,8,10,.42) 62%, rgba(7,8,10,.08) 100%),
+        linear-gradient(0deg, #08090b 0%, transparent 27%, rgba(8,9,11,.18) 100%);
+    }
+    .grid-overlay {
+      opacity: .28;
+      background-image:
+        linear-gradient(90deg, rgba(215,184,121,.13) 1px, transparent 1px),
+        linear-gradient(rgba(215,184,121,.055) 1px, transparent 1px);
+      background-size: 12.5% 100%, 100% 7rem;
+      mask-image: linear-gradient(90deg, black, transparent 88%);
+    }
+    .hero-content {
+      z-index: 2;
+      padding-block: clamp(8rem, 14vh, 11rem) clamp(7rem, 12vh, 9rem);
+      max-width: 1440px;
+    }
+    .hero-overline {
+      display: flex;
+      justify-content: space-between;
+      max-width: 48rem;
+      margin: 0 0 1.4rem .35rem;
+      color: rgba(244,240,231,.5);
+      font-size: .58rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+    }
+    .kicker-hero { display: flex; align-items: center; gap: .65rem; }
+    .signal-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #d7b879; box-shadow: 0 0 14px rgba(215,184,121,.8);
+      animation: signal-pulse 2.2s ease-in-out infinite;
+    }
+    .hero-title { max-width: 1000px; margin-bottom: 1.75rem; }
+    .line-big {
+      font-size: clamp(4.4rem, 10.2vw, 9.7rem);
+      line-height: .82;
+      letter-spacing: -.09em;
+      text-shadow: 0 14px 70px rgba(0,0,0,.48);
+      animation: title-rise 1s var(--ease-cinematic) both;
+    }
+    .line-big:nth-child(2) { animation-delay: .12s; }
+    .line-big:last-child {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(244,240,231,.72);
+      animation-delay: .24s;
+    }
+    .line-sm { margin-bottom: .8rem; }
+    .hero-sub {
+      max-width: 44ch;
+      margin-bottom: 2.25rem;
+      color: rgba(244,240,231,.76);
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+    }
+    .hero-cta { gap: .85rem; margin-bottom: clamp(2.8rem, 5vw, 4rem); }
+    .hero-stats {
+      width: fit-content;
+      gap: clamp(1.2rem, 3vw, 2.6rem);
+      padding: 1.15rem 1.45rem;
+      margin-left: .35rem;
+      border: 1px solid rgba(244,240,231,.16);
+      border-left: 2px solid var(--accent);
+      background: linear-gradient(110deg, rgba(8,9,11,.72), rgba(8,9,11,.2));
+      backdrop-filter: blur(10px);
+    }
+    .stat strong { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+    .hero-atmosphere {
+      position: absolute; z-index: 0; inset: 0 0 0 42%;
+      pointer-events: none; overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, black 22%, black 80%, transparent);
+    }
+    .orbit {
+      position: absolute; top: 50%; left: 56%;
+      width: min(48vw, 43rem); aspect-ratio: 1;
+      border: 1px solid rgba(215,184,121,.19); border-radius: 50%;
+      transform: translate(-50%,-50%) rotate(-24deg) scaleY(.38);
+      box-shadow: 0 0 55px rgba(215,184,121,.04), inset 0 0 55px rgba(215,184,121,.025);
+    }
+    .orbit-one { animation: orbit-turn 36s linear infinite; }
+    .orbit-two {
+      width: min(62vw, 55rem); border-color: rgba(244,240,231,.10);
+      transform: translate(-50%,-50%) rotate(35deg) scaleY(.32);
+      animation: orbit-turn 48s linear infinite reverse;
+    }
+    .orbit-core {
+      position: absolute; top: 50%; left: 56%;
+      width: min(22vw, 19rem); aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(215,184,121,.11), rgba(215,184,121,.025) 42%, transparent 70%);
+      transform: translate(-50%,-50%);
+      filter: blur(4px);
+      animation: core-breathe 6s ease-in-out infinite;
+    }
+    .art-index {
+      position: absolute; right: 9%; top: 24%;
+      color: rgba(244,240,231,.52); font-size: .58rem;
+      font-weight: 800; letter-spacing: .2em;
+      writing-mode: vertical-rl;
+    }
+    .art-index i { color: var(--accent); font-style: normal; }
+    .hero-edge {
+      position: absolute; right: 1.5rem; top: 50%; z-index: 2;
+      display: flex; align-items: center; gap: .75rem;
+      color: rgba(244,240,231,.48); font-size: .55rem;
+      font-weight: 800; letter-spacing: .2em;
+      writing-mode: vertical-rl; transform: translateY(-50%);
+    }
+    .hero-edge i { width: 1px; height: 2rem; background: rgba(215,184,121,.48); }
+    .hero-bottomline {
+      position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: 1.5rem;
+      display: flex; justify-content: space-between;
+      color: rgba(244,240,231,.4); font-size: .55rem;
+      font-weight: 800; letter-spacing: .2em;
+    }
+    .scroll-cue { display: none; }
+    @keyframes hero-drift { from { transform: scale(1.045) translate3d(0,0,0); } to { transform: scale(1.12) translate3d(-1.2%,1% ,0); } }
+    @keyframes title-rise { from { opacity: 0; transform: translateY(42px); filter: blur(9px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    @keyframes signal-pulse { 50% { opacity: .45; box-shadow: 0 0 4px rgba(215,184,121,.3); } }
+    @keyframes orbit-turn { to { rotate: 360deg; } }
+    @keyframes core-breathe { 50% { opacity: .45; transform: translate(-50%,-50%) scale(1.18); } }
     @media (max-width: 700px) {
-      .hero { min-height: 760px; align-items: flex-end; }
+      .hero { min-height: 820px; align-items: flex-end; }
+      .hero-atmosphere { inset: 0; opacity: .45; }
+      .orbit { left: 72%; width: 85vw; }
+      .orbit-two { width: 110vw; }
+      .orbit-core { left: 72%; width: 44vw; }
+      .art-index, .hero-edge { display: none; }
+      .hero-bottomline { bottom: .85rem; font-size: .48rem; }
       .bg { background-position: 62% center; }
       .bg-fade {
         background:
@@ -238,7 +385,7 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
       .stat-sep { height: 28px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .scroll-cue { animation: none; }
+      .scroll-cue, .bg, .signal-dot, .orbit, .orbit-core, .line-big { animation: none !important; }
       .bg { transform: none; }
     }
 `,
