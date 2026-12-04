@@ -14,6 +14,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { CharacterService } from '../../../core/services/character/character-service';
 import { Superhero } from '../../../core/models/superhero';
+import { CinematicHeroSceneComponent } from '../cinematic-hero-scene/cinematic-hero-scene.component';
 
 /**
  * Route-aware, decorative character artwork shared by archive pages.
@@ -22,17 +23,22 @@ import { Superhero } from '../../../core/models/superhero';
  */
 @Component({
   selector: 'app-page-character-stage',
+  imports: [CinematicHeroSceneComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (featured.length) {
-      <aside class="character-atmosphere" aria-hidden="true">
-        <div class="atmosphere-glow"></div>
-        @for (hero of featured; track hero.slug; let i = $index) {
-          <figure class="ambient-figure" [class.ambient-primary]="i === 0" [class.ambient-secondary]="i === 1">
-            <img [src]="hero.image" alt="" decoding="async" loading="eager" />
-          </figure>
+      <aside class="character-atmosphere" [class.has-3d-scene]="useSpiderManScene" aria-hidden="true">
+        @if (useSpiderManScene) {
+          <app-cinematic-hero-scene [modelUrl]="spiderManModelUrl" sceneTheme="gotham" />
+        } @else {
+          <div class="atmosphere-glow"></div>
+          @for (hero of featured; track hero.slug; let i = $index) {
+            <figure class="ambient-figure" [class.ambient-primary]="i === 0" [class.ambient-secondary]="i === 1">
+              <img [src]="hero.image" alt="" decoding="async" loading="eager" />
+            </figure>
+          }
+          <span class="atmosphere-label">{{ label }}</span>
         }
-        <span class="atmosphere-label">{{ label }}</span>
       </aside>
     }
   `,
@@ -53,6 +59,7 @@ import { Superhero } from '../../../core/models/superhero';
       mask-composite: intersect;
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 28%, black 82%, transparent 100%);
     }
+    .character-atmosphere.has-3d-scene { opacity: .82; width: min(58vw, 820px); }
     .atmosphere-glow {
       position: absolute;
       inset: 18% 8% 10% 22%;
@@ -101,6 +108,7 @@ import { Superhero } from '../../../core/models/superhero';
         mask-image: linear-gradient(90deg, transparent, black 30%, transparent 100%);
         -webkit-mask-image: linear-gradient(90deg, transparent, black 30%, transparent 100%);
       }
+      .character-atmosphere.has-3d-scene { width: 100vw; height: 58svh; opacity: .62; right: -12vw; }
       .ambient-figure img { width: 100%; }
       .ambient-secondary { display: none; }
       .atmosphere-label { display: none; }
@@ -120,6 +128,8 @@ export class PageCharacterStageComponent {
 
   protected featured: Superhero[] = [];
   protected label = 'THE MULTIVERSE';
+  protected useSpiderManScene = false;
+  protected readonly spiderManModelUrl = 'https://cdn.jsdelivr.net/gh/prashantd-17/Superhero-Universe@main/rigged_spider-man_3d_model__free_download.glb';
   private heroes: Superhero[] = [];
   private motionCleanup: (() => void) | null = null;
 
@@ -146,6 +156,7 @@ export class PageCharacterStageComponent {
   private selectForRoute(): void {
     const parts = this.router.url.split('?')[0].split('/').filter(Boolean);
     const section = parts[0] ?? 'home';
+    this.useSpiderManScene = section === 'characters';
     const primary = new Map<string, string>([
       ['characters', 'Batman'],
       ['battle-arena', 'Batman'],
