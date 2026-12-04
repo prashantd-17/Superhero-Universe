@@ -427,7 +427,7 @@ export class HeroSectionComponent {
 
   /** GSAP runs only in the browser; context reverts every tween and trigger on destroy. */
   private async initCinematicMotion(): Promise<void> {
-    if (this.motionCleanup || !this.heroCharacters.length) return;
+    if (this.motionCleanup) return;
     const [{ gsap }, { ScrollTrigger }] = await Promise.all([
       import('gsap'),
       import('gsap/ScrollTrigger'),
