@@ -24,7 +24,6 @@ import { AdSlotComponent } from '../../shared/components/ad-slot/ad-slot.compone
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
 import { SkeletonGridComponent } from '../../shared/components/skeleton-grid/skeleton-grid.component';
 import { CharacterCardComponent } from '../../shared/components/character-card/character-card.component';
-import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
 import { FactCardComponent } from '../../shared/components/fact-card/fact-card.component';
 import { InstagramCtaComponent } from '../../shared/components/instagram-cta/instagram-cta.component';
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
@@ -48,7 +47,6 @@ import { HOME_CONTENT } from './home-content';
     SectionHeaderComponent,
     SkeletonGridComponent,
     CharacterCardComponent,
-    ProductCardComponent,
     FactCardComponent,
     InstagramCtaComponent,
     HeroSectionComponent,
