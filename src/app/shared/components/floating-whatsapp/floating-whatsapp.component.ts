@@ -103,12 +103,12 @@ export const WHATSAPP_DEFAULT_MESSAGE =
     @media (max-width: 600px) {
       .whatsapp-fab {
         right: calc(0.85rem + env(safe-area-inset-right, 0px));
-        bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
-        width: 54px;
-        height: 54px;
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+        width: 50px;
+        height: 50px;
       }
 
-      .whatsapp-icon { width: 28px; height: 32px; }
+      .whatsapp-icon { width: 26px; height: 30px; }
     }
 
     @keyframes whatsapp-float {
