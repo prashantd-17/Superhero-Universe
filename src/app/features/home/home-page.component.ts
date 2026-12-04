@@ -3,6 +3,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   DestroyRef,
   PLATFORM_ID,
   inject,
@@ -520,6 +521,8 @@ export class HomePageComponent {
   private readonly asset = inject(AssetService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private motionCleanup: (() => void) | null = null;
 
   protected readonly heroes$ = this.characters.heroes$;
   protected readonly loading$ = this.characters.loading$;
@@ -531,6 +534,7 @@ export class HomePageComponent {
   protected fact: SuperheroFact = this.facts.factOfDay();
 
   constructor() {
+    this.destroyRef.onDestroy(() => this.motionCleanup?.());
     this.seo.apply({
       title: 'The official digital home of the superhero fandom',
       description:
@@ -551,6 +555,7 @@ export class HomePageComponent {
       if (isPlatformBrowser(this.platformId)) {
         this.characters.load();
         this.products.load();
+        void this.initHomeMotion();
       }
     });
   }
@@ -565,5 +570,70 @@ export class HomePageComponent {
 
   protected shuffleFact(): void {
     this.fact = this.facts.shuffle(this.fact);
+  }
+
+  /** Scroll-led homepage choreography; scoped and reverted with the Angular view. */
+  private async initHomeMotion(): Promise<void> {
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+      import('gsap'),
+      import('gsap/ScrollTrigger'),
+    ]);
+    gsap.registerPlugin(ScrollTrigger);
+    const root = this.host.nativeElement;
+    const ctx = gsap.context(() => {
+      const sections = gsap.utils.toArray<HTMLElement>('.section');
+      sections.forEach((section) => {
+        gsap.fromTo(
+          section.querySelectorAll(':scope > app-section-header, :scope > .head-row, :scope > .trend-row, :scope > app-explore-grid, :scope > app-universe-showdown, :scope > app-timeline-preview, :scope > .content-grid, :scope > .battle-teaser'),
+          { autoAlpha: 0, y: 42 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.9,
+            stagger: 0.12,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 82%',
+              once: true,
+            },
+          },
+        );
+      });
+
+      gsap.fromTo(
+        '.panels .panel-marvel',
+        { xPercent: -12, autoAlpha: 0, rotate: -2 },
+        { xPercent: 0, autoAlpha: 1, rotate: 0, duration: 1.15, ease: 'power3.out', scrollTrigger: { trigger: '.panels', start: 'top 78%', once: true } },
+      );
+      gsap.fromTo(
+        '.panels .panel-dc',
+        { xPercent: 12, autoAlpha: 0, rotate: 2 },
+        { xPercent: 0, autoAlpha: 1, rotate: 0, duration: 1.15, ease: 'power3.out', scrollTrigger: { trigger: '.panels', start: 'top 78%', once: true } },
+      );
+      gsap.fromTo(
+        '.panels .vs',
+        { scale: 0.45, autoAlpha: 0, rotation: -90 },
+        { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.8, ease: 'back.out(1.7)', scrollTrigger: { trigger: '.panels', start: 'top 78%', once: true } },
+      );
+      gsap.fromTo(
+        '.tl-node',
+        { y: 24, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.65, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '.tl', start: 'top 82%', once: true } },
+      );
+      gsap.fromTo(
+        '.battle-teaser .teaser-side',
+        { x: (index) => index === 0 ? -45 : 45, autoAlpha: 0 },
+        { x: 0, autoAlpha: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.battle-teaser', start: 'top 82%', once: true } },
+      );
+    }, root);
+    const mm = gsap.matchMedia(root);
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      ctx.revert();
+    });
+    this.motionCleanup = () => {
+      mm.revert();
+      ctx.revert();
+    };
   }
 }
