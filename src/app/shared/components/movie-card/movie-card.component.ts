@@ -50,96 +50,32 @@ import { MoviePosterComponent } from '../movie-poster/movie-poster.component';
     }
   `,
   styles: `
-    :host {
-      display: block;
-      min-width: 0;
-    }
+    :host { display: block; min-width: 0; }
     .card {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      overflow: hidden;
-      border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      background: rgba(10, 14, 22, 0.85);
-      color: var(--text-0);
-      text-decoration: none;
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-      --card-accent: rgba(168, 85, 247, 0.55);
+      display: flex; flex-direction: column; height: 100%; overflow: hidden;
+      border: 1px solid var(--panel-border); border-radius: 5px;
+      background: #15171a; color: var(--text-0); text-decoration: none;
+      transition: transform 240ms ease, border-color 240ms ease, background 240ms ease;
     }
-    .card.u-marvel {
-      --card-accent: rgba(255, 61, 78, 0.55);
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px); border-color: rgba(213,180,119,.58);
+      background: #1a1c20; box-shadow: 0 16px 34px -24px rgba(0,0,0,.9);
     }
-    .card.u-dc {
-      --card-accent: rgba(47, 124, 255, 0.55);
-    }
-    .card:hover,
-    .card:focus-visible {
-      transform: translateY(-5px);
-      border-color: var(--card-accent);
-      box-shadow: 0 18px 40px -18px var(--card-accent);
-    }
-    .poster {
-      position: relative;
-      aspect-ratio: 2 / 3;
-      background: #080c14;
-      border-bottom: 1px solid var(--panel-border);
-    }
-    .poster app-movie-poster {
-      position: absolute;
-      inset: 0;
-    }
-    .body {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      padding: 0.9rem;
-      gap: 0.5rem;
-    }
-    .meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-    .year {
-      color: var(--text-1);
-      font-family: var(--font-ui);
-      font-size: 0.82rem;
-    }
+    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .poster { position: relative; aspect-ratio: 2 / 3; overflow: hidden; background: #202329; }
+    .poster app-movie-poster { position: absolute; inset: 0; transition: transform 500ms cubic-bezier(.2,.7,.2,1); }
+    .card:hover .poster app-movie-poster { transform: scale(1.035); }
+    .body { display: flex; flex: 1; flex-direction: column; padding: .9rem .95rem 1rem; }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .7rem; }
+    .year { color: var(--text-2); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
     .title {
-      margin: 0.15rem 0 0;
-      font-family: var(--font-display);
-      font-size: clamp(1rem, 1.7vw, 1.2rem);
-      line-height: 1.3;
-      overflow-wrap: anywhere;
+      margin: 0 0 .35rem; color: #f4f1eb; font-family: var(--font-display);
+      font-size: 1rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.3;
     }
-    .collection {
-      margin: 0;
-      color: var(--text-1);
-      font-size: 0.76rem;
-      line-height: 1.5;
-    }
-    .format {
-      margin: auto 0 0;
-      padding-top: 0.3rem;
-      color: var(--text-2);
-      font-size: 0.72rem;
-      line-height: 1.5;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card {
-        transition: none;
-      }
-      .card:hover,
-      .card:focus-visible {
-        transform: none;
-      }
-    }
-  `,
+    .collection { margin: 0; color: var(--text-1); font-size: .8rem; line-height: 1.45; }
+    .format { margin: auto 0 0; padding-top: .7rem; color: var(--text-2); font-size: .68rem; letter-spacing: .06em; }
+    @media (prefers-reduced-motion: reduce) { .card, .poster app-movie-poster { transition: none; } }
+`,
 })
 export class MovieCardComponent {
   @Input() movie?: Movie;
