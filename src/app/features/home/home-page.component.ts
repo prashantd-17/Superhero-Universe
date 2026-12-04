@@ -577,7 +577,7 @@ export class HomePageComponent {
       import('gsap/ScrollTrigger'),
     ]);
     gsap.registerPlugin(ScrollTrigger);
-    const root = this.host.nativeElement;
+    const root: HTMLElement = this.host.nativeElement;
     const ctx = gsap.context(() => {
       const sections = gsap.utils.toArray<HTMLElement>('.section');
       sections.forEach((section) => {
