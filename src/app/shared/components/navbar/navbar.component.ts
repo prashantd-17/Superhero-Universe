@@ -39,13 +39,13 @@ interface NavLink {
             <svg viewBox="0 0 64 64" width="34" height="34">
               <defs>
                 <linearGradient id="nav-shield" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#38e1ff" />
-                  <stop offset="1" stop-color="#2f6bff" />
+                  <stop offset="0" stop-color="#d5b477" />
+                  <stop offset="1" stop-color="#9b8358" />
                 </linearGradient>
               </defs>
               <path
                 d="M32 3 57 12.5v17.6c0 15.6-10.6 27.2-25 31-14.4-3.8-25-15.4-25-31V12.5L32 3Z"
-                fill="#0b101c"
+                fill="#17191d"
                 stroke="url(#nav-shield)"
                 stroke-width="3"
               />
@@ -319,16 +319,16 @@ interface NavLink {
       align-items: center;
       gap: 0.5rem;
       border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.07);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.035);
       padding: 0.35rem 0.4rem 0.35rem 0.9rem;
       margin-left: auto;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .search:focus-within {
-      border-color: rgba(56, 225, 255, 0.5);
-      box-shadow: 0 0 16px rgba(56, 225, 255, 0.12);
+      border-color: rgba(213, 180, 119, 0.5);
+      box-shadow: 0 0 16px rgba(213, 180, 119, 0.08);
     }
 
     .search-icon {
@@ -355,7 +355,7 @@ interface NavLink {
       appearance: none;
       border: none;
       cursor: pointer;
-      border-radius: 999px;
+      border-radius: 4px;
       padding: 0.42em 1em;
       font-family: var(--font-ui);
       font-weight: 700;
@@ -363,7 +363,7 @@ interface NavLink {
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #041018;
-      background: linear-gradient(135deg, #38e1ff, #2f6bff);
+      background: linear-gradient(135deg, #d5b477, #9b8358);
       transition: filter 0.2s ease;
     }
 
@@ -378,7 +378,7 @@ interface NavLink {
       text-decoration: none;
       color: var(--text-0);
       border: 1px solid var(--panel-border);
-      border-radius: 999px;
+      border-radius: 4px;
       padding: 0.5em 1em;
       font-family: var(--font-ui);
       font-weight: 700;
@@ -461,7 +461,7 @@ interface NavLink {
       flex-direction: column;
       gap: 1.2rem;
       padding: 1.1rem 1.2rem 1.6rem;
-      background: rgba(7, 10, 18, 0.96);
+      background: rgba(12, 13, 15, 0.98);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-left: 1px solid var(--panel-border);
@@ -536,7 +536,7 @@ interface NavLink {
     .drawer-link.active {
       color: var(--text-0);
       border-color: var(--panel-border);
-      background: rgba(56, 225, 255, 0.06);
+      background: rgba(213, 180, 119, 0.07);
     }
 
     .follow-big {
