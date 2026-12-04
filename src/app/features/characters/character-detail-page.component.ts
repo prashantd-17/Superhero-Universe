@@ -33,9 +33,9 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
 import { ErrorStateComponent } from '../../shared/components/error-state/error-state.component';
 
 const ACCENTS: Record<string, string> = {
-  marvel: '#ff3d4e',
-  dc: '#2f7cff',
-  other: '#38e1ff',
+  marvel: '#e44743',
+  dc: '#4d79c8',
+  other: '#d5b477',
 };
 
 /**
@@ -366,12 +366,12 @@ const ACCENTS: Record<string, string> = {
 
     .scaffold-media {
       aspect-ratio: 3 / 4;
-      border-radius: 16px;
+      border-radius: 5px;
       background: linear-gradient(
         110deg,
-        rgba(148, 163, 184, 0.05) 30%,
-        rgba(148, 163, 184, 0.12) 50%,
-        rgba(148, 163, 184, 0.05) 70%
+        rgba(255, 255, 255, 0.035) 30%,
+        rgba(255, 255, 255, 0.07) 50%,
+        rgba(255, 255, 255, 0.035) 70%
       );
       background-size: 200% 100%;
       animation: shimmer 1.5s ease-in-out infinite;
@@ -424,7 +424,7 @@ const ACCENTS: Record<string, string> = {
 
     .portrait {
       aspect-ratio: 3 / 4;
-      border-radius: 16px;
+      border-radius: 5px;
       overflow: hidden;
       border: 1px solid var(--panel-border);
     }
@@ -521,7 +521,7 @@ const ACCENTS: Record<string, string> = {
     /* Live-action profile panel (actor entries). */
     .live-action {
       border: 1px solid rgba(168, 85, 247, 0.35);
-      border-radius: 16px;
+      border-radius: 5px;
       padding: 1.4rem 1.5rem;
       background:
         radial-gradient(120% 100% at 0% 0%, rgba(168, 85, 247, 0.12), transparent 55%),
