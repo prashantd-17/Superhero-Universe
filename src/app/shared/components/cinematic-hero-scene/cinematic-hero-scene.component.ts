@@ -7,6 +7,7 @@ import {
   PLATFORM_ID,
   ViewChild,
   inject,
+  Input,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import * as THREE from 'three';
@@ -73,6 +74,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   `,
 })
 export class CinematicHeroSceneComponent {
+  @Input() modelUrl = 'https://cdn.jsdelivr.net/gh/prashantd-17/Superhero-Universe@main/iron_man.glb';
+  @Input() sceneTheme: 'stark' | 'gotham' = 'stark';
   @ViewChild('sceneCanvas', { static: true }) private canvasRef!: ElementRef<HTMLCanvasElement>;
 
   private readonly platformId = inject(PLATFORM_ID);
@@ -120,8 +123,9 @@ export class CinematicHeroSceneComponent {
     renderer.toneMappingExposure = 1.12;
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x080a10);
-    this.scene.fog = new THREE.FogExp2(0x080a10, 0.035);
+    const sceneColor = this.sceneTheme === 'stark' ? 0x080a10 : 0x080a10;
+    this.scene.background = new THREE.Color(sceneColor);
+    this.scene.fog = new THREE.FogExp2(sceneColor, 0.035);
     this.camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
     this.camera.position.set(0.2, 2.2, 10.5);
     this.camera.lookAt(0.9, 1.45, 0);
@@ -132,7 +136,7 @@ export class CinematicHeroSceneComponent {
     this.resizeObserver.observe(canvas.parentElement ?? canvas);
 
     try {
-      const gltf = await new GLTFLoader().loadAsync('/assets/models/batman.glb');
+      const gltf = await new GLTFLoader().loadAsync(this.modelUrl);
       if (this.destroyed) {
         this.disposeObject(gltf.scene);
         return;
@@ -151,7 +155,7 @@ export class CinematicHeroSceneComponent {
     } catch (error) {
       // The local model is intentionally not fetched from a third-party CDN.
       // Add the authorized GLB at the documented public path to activate it.
-      console.warn('[CinematicHeroScene] Batman GLB unavailable at /assets/models/batman.glb.', error);
+      console.warn('[CinematicHeroScene] 3D character model could not be loaded:', this.modelUrl, error);
     }
 
     this.renderer.setAnimationLoop(() => this.renderFrame());
@@ -159,19 +163,19 @@ export class CinematicHeroSceneComponent {
 
   private buildGothamEnvironment(): void {
     const scene = this.scene!;
-    const ambient = new THREE.HemisphereLight(0x9ab8d8, 0x090b11, 1.35);
+    const ambient = new THREE.HemisphereLight(this.sceneTheme === 'stark' ? 0xd7dce8 : 0x9ab8d8, 0x090b11, 1.35);
     scene.add(ambient);
 
-    const moon = new THREE.DirectionalLight(0x9ab9e5, 2.2);
+    const moon = new THREE.DirectionalLight(this.sceneTheme === 'stark' ? 0xffd29a : 0x9ab9e5, 2.2);
     moon.position.set(-4, 8, 5);
     scene.add(moon);
 
-    const rim = new THREE.SpotLight(0xd8b879, 85, 24, Math.PI / 5, 0.65, 1.2);
+    const rim = new THREE.SpotLight(this.sceneTheme === 'stark' ? 0xff6b32 : 0xd8b879, 85, 24, Math.PI / 5, 0.65, 1.2);
     rim.position.set(4.5, 7, 4);
     rim.target.position.set(1.2, 1.7, 0);
     scene.add(rim, rim.target);
 
-    const redFill = new THREE.PointLight(0x8f1724, 18, 12, 2);
+    const redFill = new THREE.PointLight(this.sceneTheme === 'stark' ? 0xff4b20 : 0x8f1724, 18, 12, 2);
     redFill.position.set(4, 2.3, -1.5);
     scene.add(redFill);
 
@@ -240,7 +244,7 @@ export class CinematicHeroSceneComponent {
     const maxDimension = Math.max(size.x, size.y, size.z) || 1;
     model.scale.setScalar(3.65 / maxDimension);
     model.position.set(-center.x * model.scale.x + 1.45, -box.min.y * model.scale.y, -center.z * model.scale.z);
-    model.rotation.y = -0.12;
+    model.rotation.y = this.sceneTheme === 'stark' ? -0.32 : -0.12;
 
     model.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
