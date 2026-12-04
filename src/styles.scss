@@ -840,3 +840,18 @@ a:focus-visible, button:focus-visible { outline-color: var(--gold-bright); }
   .panels .vs, .vs-emblem { animation: none !important; }
   .lore-card, .cosmic-card, .tl-node { transition: none !important; }
 }
+
+
+/* GSAP ScrollTrigger owns scroll choreography; avoid competing CSS view timelines. */
+@supports (animation-timeline: view()) {
+  .section > app-section-header,
+  .section > .head-row,
+  .section > .duo,
+  .section > app-explore-grid,
+  .section > app-universe-showdown,
+  .section > app-timeline-preview,
+  .section > .trend-row,
+  .section > .content-grid,
+  .section > .battle-teaser,
+  .section > app-instagram-cta { animation: none !important; }
+}
