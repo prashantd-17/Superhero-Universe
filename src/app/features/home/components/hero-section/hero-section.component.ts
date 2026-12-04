@@ -15,7 +15,7 @@ import { APP_CONFIG } from '../../../../core/config/app-config';
 import { AssetService } from '../../../../core/services/asset/asset.service';
 import { CharacterService } from '../../../../core/services/character/character-service';
 import { TrackDirective } from '../../../../shared/directives/track.directive';
-import { Superhero } from '../../../../core/models/superhero';
+import { CinematicHeroSceneComponent } from '../../../../shared/components/cinematic-hero-scene/cinematic-hero-scene.component';
 
 /**
  * Cinematic hero: background artwork + drifting grid + light sparks,
@@ -23,10 +23,11 @@ import { Superhero } from '../../../../core/models/superhero';
  */
 @Component({
   selector: 'app-hero-section',
-  imports: [RouterLink, TrackDirective],
+  imports: [RouterLink, TrackDirective, CinematicHeroSceneComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="hero" #heroRoot>
+      <app-cinematic-hero-scene />
       <div class="bg" [style.background-image]="'url(' + bg + ')'"></div>
       <div class="bg-fade" aria-hidden="true"></div>
       <div class="grid-overlay" aria-hidden="true"></div>
@@ -88,16 +89,6 @@ import { Superhero } from '../../../../core/models/superhero';
             <span>Universes</span>
           </div>
         </div>
-      </div>
-
-      <div class="hero-character-stage" aria-hidden="true">
-        @for (hero of heroCharacters; track hero.slug; let i = $index) {
-          <div class="hero-character" [class.hero-character-primary]="i === 0">
-            <img [src]="hero.image" alt="" [style.--portrait-index]="i" loading="eager" decoding="async" />
-            <span class="character-name">{{ hero.name }}</span>
-          </div>
-        }
-        <span class="stage-caption">ICONIC. UNSTOPPABLE. LEGENDARY.</span>
       </div>
 
       <div class="hero-bottomline" aria-hidden="true"><span>DISCOVER THE UNKNOWN</span><span>SCROLL TO EXPLORE ↓</span></div>
@@ -448,7 +439,6 @@ export class HeroSectionComponent {
 
   protected readonly bg = this.asset.url('images/hero-bg.jpg');
   protected characterCount: number | null = null;
-  protected heroCharacters: Superhero[] = [];
 
   constructor() {
     this.destroyRef.onDestroy(() => this.motionCleanup?.());
@@ -461,11 +451,6 @@ export class HeroSectionComponent {
           .subscribe({
             next: (heroes) => {
               this.characterCount = heroes.length > 0 ? heroes.length : null;
-              const featured = ['Batman', 'Spider-Man', 'Superman'];
-              this.heroCharacters = featured
-                .map((name) => heroes.find((hero) => hero.name === name && !!hero.image))
-                .filter((hero): hero is Superhero => !!hero)
-                .slice(0, 3);
               this.cdr.markForCheck();
               requestAnimationFrame(() => void this.initCinematicMotion());
             },
@@ -498,16 +483,10 @@ export class HeroSectionComponent {
           mobile: boolean;
         };
         if (reduceMotion) return;
-        const figures = root.querySelectorAll<HTMLElement>('.hero-character');
-        gsap.fromTo(
-          figures,
-          { autoAlpha: 0, yPercent: 12, scale: 0.9, filter: 'blur(8px)' },
-          { autoAlpha: 1, yPercent: 0, scale: 1, filter: 'blur(0px)', duration: 1.35, stagger: 0.18, ease: 'power3.out', overwrite: true },
-        );
-        gsap.to('.hero-character-stage', {
+        gsap.to('app-cinematic-hero-scene', {
           yPercent: desktop ? 22 : 9,
           scale: desktop ? 0.92 : 1.02,
-          autoAlpha: desktop ? 0.62 : 0.34,
+          autoAlpha: desktop ? 0.88 : 0.56,
           ease: 'none',
           scrollTrigger: {
             trigger: root.querySelector('.hero'),
