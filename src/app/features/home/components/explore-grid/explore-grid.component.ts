@@ -25,6 +25,7 @@ interface ExploreCard {
           [routerLink]="card.link"
           [appTrack]="'explore_open_' + card.id"
         >
+          <span class="tile-index" aria-hidden="true">0{{ $index + 1 }}</span>
           <span class="icon" aria-hidden="true">
             @switch (card.icon) {
               @case ('mask') {
