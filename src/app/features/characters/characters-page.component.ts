@@ -148,7 +148,7 @@ type AlignmentFilter = 'all' | 'good' | 'bad' | 'neutral';
       font-family: var(--font-display);
       font-weight: 800;
       font-size: clamp(1.9rem, 4.5vw, 3rem);
-      letter-spacing: 0.03em;
+      letter-spacing: -0.04em;
       margin: 0.4rem 0 0.5rem;
     }
 
@@ -181,15 +181,15 @@ type AlignmentFilter = 'all' | 'good' | 'bad' | 'neutral';
       align-items: center;
       gap: 0.6rem;
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      background: rgba(148, 163, 184, 0.07);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.035);
       padding: 0.5rem 0.6rem 0.5rem 1rem;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .search:focus-within {
-      border-color: rgba(56, 225, 255, 0.5);
-      box-shadow: 0 0 18px rgba(56, 225, 255, 0.12);
+      border-color: rgba(213, 180, 119, 0.5);
+      box-shadow: 0 0 18px rgba(213, 180, 119, 0.08);
     }
 
     .search-icon {
@@ -216,7 +216,7 @@ type AlignmentFilter = 'all' | 'good' | 'bad' | 'neutral';
     .clear {
       flex-shrink: 0;
       border: none;
-      background: rgba(148, 163, 184, 0.12);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-1);
       border-radius: 8px;
       width: 32px;
