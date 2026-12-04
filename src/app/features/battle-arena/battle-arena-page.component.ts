@@ -224,7 +224,7 @@ interface VoteTally {
       font-family: var(--font-display);
       font-weight: 800;
       font-size: clamp(1.9rem, 4.5vw, 3rem);
-      letter-spacing: 0.03em;
+      letter-spacing: -0.04em;
       margin: 0.4rem 0 0.5rem;
     }
 
@@ -276,7 +276,7 @@ interface VoteTally {
     .fighter-select {
       width: 100%;
       appearance: none;
-      background: rgba(148, 163, 184, 0.08) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%238aa0b8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1rem center;
+      background: rgba(255, 255, 255, 0.04) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%238aa0b8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1rem center;
       border: 1px solid var(--panel-border);
       border-radius: 10px;
       color: var(--text-0);
@@ -300,7 +300,7 @@ interface VoteTally {
 
     .fighter-card {
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
+      border-radius: 5px;
       overflow: hidden;
       background: rgba(10, 14, 22, 0.55);
     }
@@ -388,7 +388,7 @@ interface VoteTally {
 
     .chip:hover {
       color: var(--accent);
-      border-color: rgba(56, 225, 255, 0.5);
+      border-color: rgba(213, 180, 119, 0.5);
     }
 
     .verdict-panel {
@@ -404,7 +404,7 @@ interface VoteTally {
       font-family: var(--font-display);
       font-weight: 700;
       font-size: clamp(1.05rem, 2.4vw, 1.5rem);
-      letter-spacing: 0.03em;
+      letter-spacing: -0.04em;
       text-align: center;
       margin: 0 0 1.4rem;
     }
@@ -559,7 +559,7 @@ interface VoteTally {
     }
 
     .vote-btn.winner {
-      border-color: rgba(56, 225, 255, 0.5);
+      border-color: rgba(213, 180, 119, 0.5);
       box-shadow: 0 0 18px rgba(56, 225, 255, 0.18);
     }
 
@@ -567,7 +567,7 @@ interface VoteTally {
       color: var(--text-1);
       text-align: center;
       border: 1px dashed var(--panel-border);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 1.6rem 1.2rem;
       margin-bottom: 3rem;
     }
