@@ -89,188 +89,159 @@ import { TrackDirective } from '../../../../shared/directives/track.directive';
   styles: `
     .hero {
       position: relative;
-      min-height: min(86vh, 760px);
+      min-height: min(88vh, 820px);
       display: flex;
       align-items: center;
       overflow: hidden;
       isolation: isolate;
+      background: #090a0c;
+      border-bottom: 1px solid rgba(235, 230, 219, 0.12);
     }
-
-    @media (max-width: 600px) {
-      .hero { min-height: min(82vh, 680px); }
-    }
-
     .bg {
       position: absolute;
       inset: 0;
       z-index: -3;
       background-size: cover;
-      background-position: center 30%;
-      transform: scale(1.04);
+      background-position: center 28%;
+      transform: scale(1.025);
+      filter: saturate(.72) contrast(1.08);
     }
-
     .bg-fade {
       position: absolute;
       inset: 0;
       z-index: -2;
       background:
-        linear-gradient(180deg, rgba(4, 6, 11, 0.55) 0%, rgba(4, 6, 11, 0.35) 45%, var(--bg-0) 96%),
-        radial-gradient(90% 60% at 50% 40%, transparent 40%, rgba(4, 6, 11, 0.55) 100%);
+        linear-gradient(90deg, rgba(8, 9, 11, .97) 0%, rgba(8, 9, 11, .88) 34%, rgba(8, 9, 11, .38) 70%, rgba(8, 9, 11, .22) 100%),
+        linear-gradient(0deg, #090a0c 0%, transparent 32%, rgba(9, 10, 12, .18) 100%);
     }
-
     .grid-overlay {
       position: absolute;
       inset: 0;
       z-index: -1;
-      background-image:
-        linear-gradient(rgba(80, 200, 255, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(80, 200, 255, 0.07) 1px, transparent 1px);
-      background-size: 46px 46px;
-      mask-image: radial-gradient(75% 60% at 50% 42%, black 30%, transparent 78%);
-      -webkit-mask-image: radial-gradient(75% 60% at 50% 42%, black 30%, transparent 78%);
-      animation: grid-drift 16s linear infinite;
+      opacity: .2;
+      background-image: linear-gradient(90deg, rgba(213,180,119,.12) 1px, transparent 1px);
+      background-size: 12.5% 100%;
+      mask-image: linear-gradient(90deg, black, transparent 85%);
+      -webkit-mask-image: linear-gradient(90deg, black, transparent 85%);
     }
-
-    @keyframes grid-drift {
-      to {
-        background-position: 46px 46px, 46px 46px;
-      }
-    }
-
-    .sparks span {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent);
-      opacity: 0.35;
-      box-shadow: 0 0 10px rgba(56, 225, 255, 0.8);
-      animation: float 11s ease-in-out infinite alternate;
-    }
-
-    .sparks span:nth-child(1) { top: 22%; left: 12%; animation-delay: 0s; }
-    .sparks span:nth-child(2) { top: 64%; left: 8%;  animation-delay: -2s; width: 3px; height: 3px; }
-    .sparks span:nth-child(3) { top: 30%; left: 86%; animation-delay: -4s; }
-    .sparks span:nth-child(4) { top: 74%; left: 82%; animation-delay: -6s; width: 5px; height: 5px; opacity: 0.25; }
-    .sparks span:nth-child(5) { top: 16%; left: 58%; animation-delay: -3s; width: 3px; height: 3px; }
-    .sparks span:nth-child(6) { top: 82%; left: 40%; animation-delay: -8s; }
-    .sparks span:nth-child(7) { top: 48%; left: 94%; animation-delay: -5s; width: 3px; height: 3px; }
-    .sparks span:nth-child(8) { top: 58%; left: 24%; animation-delay: -10s; }
-
-    @keyframes float {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(14px, -26px, 0); }
-    }
-
+    .sparks { display: none; }
     .hero-content {
       position: relative;
-      padding-top: clamp(3rem, 7vw, 4.5rem);
-      padding-bottom: clamp(3.5rem, 7vw, 5rem);
-      max-width: 860px;
+      width: min(var(--content-width), 100% - 2 * var(--gutter));
+      margin-inline: auto;
+      padding-block: clamp(6.5rem, 12vw, 9rem) clamp(5rem, 9vw, 7rem);
+      max-width: 1320px;
     }
-
     .kicker-hero {
-      margin-bottom: 1.4rem;
+      margin-bottom: clamp(1.3rem, 3vw, 2.2rem);
+      color: #d5b477;
+      font-size: .68rem;
+      letter-spacing: .24em;
     }
-
     .hero-title {
-      margin: 0 0 1.2rem;
       display: flex;
       flex-direction: column;
-      line-height: 0.95;
+      margin: 0 0 1.5rem;
+      line-height: .88;
+      max-width: 900px;
     }
-
     .line-sm {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: clamp(1.1rem, 2.6vw, 1.6rem);
-      letter-spacing: 0.5em;
+      margin: 0 0 .55rem .35rem;
+      color: #c2beb5;
+      font-family: var(--font-body);
+      font-size: clamp(.8rem, 1.3vw, 1rem);
+      font-weight: 700;
+      letter-spacing: .42em;
       text-transform: uppercase;
-      color: var(--text-1);
-      margin-bottom: 0.35rem;
     }
-
     .line-big {
+      color: #f4f1eb;
       font-family: var(--font-display);
-      font-weight: 900;
-      font-size: clamp(2.6rem, 8.5vw, 5.4rem);
-      letter-spacing: 0.02em;
+      font-size: clamp(3.5rem, 9.4vw, 8.3rem);
+      font-weight: 800;
+      letter-spacing: -.075em;
+      line-height: .92;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 20%, #9fd8ff 65%, #4da3ff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
+      text-shadow: 0 8px 44px rgba(0,0,0,.35);
+    }
+    .line-big:last-child {
       color: transparent;
-      filter: drop-shadow(0 0 26px rgba(56, 160, 255, 0.25));
+      -webkit-text-stroke: 1px rgba(244,241,235,.78);
+      text-shadow: none;
     }
-
     .hero-sub {
-      color: var(--text-1);
-      font-size: clamp(0.98rem, 1.6vw, 1.12rem);
-      line-height: 1.65;
-      max-width: 56ch;
-      margin: 0 0 2rem;
+      max-width: 49ch;
+      margin: 0 0 2rem .35rem;
+      color: #c2beb5;
+      font-size: clamp(.98rem, 1.4vw, 1.1rem);
+      line-height: 1.75;
     }
-
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem;
-      margin-bottom: 2.6rem;
+      gap: .75rem;
+      margin: 0 0 clamp(2.4rem, 5vw, 3.5rem) .35rem;
     }
-
     .hero-stats {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1.4rem;
+      gap: clamp(1rem, 2.4vw, 2rem);
+      margin-left: .35rem;
     }
-
-    .stat {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
+    .stat { display: flex; flex-direction: column; gap: .1rem; }
     .stat strong {
+      color: #f4f1eb;
       font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: 0.04em;
-      color: var(--text-0);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
     }
-
     .stat span {
-      font-family: var(--font-ui);
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
+      color: #85827c;
+      font-family: var(--font-body);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .16em;
       text-transform: uppercase;
-      color: var(--text-2);
     }
-
-    .stat-sep {
-      width: 1px;
-      height: 34px;
-      background: var(--panel-border);
-    }
-
+    .stat-sep { width: 1px; height: 34px; background: rgba(235,230,219,.22); }
     .scroll-cue {
       position: absolute;
-      bottom: 1.4rem;
+      bottom: 1.6rem;
       left: 50%;
       transform: translateX(-50%);
-      color: var(--text-2);
-      animation: cue-bob 2.4s ease-in-out infinite;
+      color: #a8a39a;
+      animation: cue-bob 2.8s ease-in-out infinite;
     }
-
-    .scroll-cue:hover {
-      color: var(--accent);
-    }
-
+    .scroll-cue:hover { color: var(--accent); }
     @keyframes cue-bob {
       0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, 8px); }
+      50% { transform: translate(-50%, 7px); }
     }
-  `,
+    @media (max-width: 700px) {
+      .hero { min-height: 760px; align-items: flex-end; }
+      .bg { background-position: 62% center; }
+      .bg-fade {
+        background:
+          linear-gradient(0deg, #090a0c 0%, rgba(9,10,12,.92) 28%, rgba(9,10,12,.42) 72%, rgba(9,10,12,.2) 100%),
+          linear-gradient(90deg, rgba(9,10,12,.35), transparent);
+      }
+      .grid-overlay { opacity: .1; }
+      .hero-content { padding-block: 8rem 5.5rem; }
+      .line-big { font-size: clamp(3.1rem, 15vw, 5.4rem); }
+      .hero-sub { max-width: 38ch; }
+      .hero-cta { gap: .6rem; }
+      .hero-stats { gap: .85rem; }
+      .stat strong { font-size: 1.15rem; }
+      .stat span { font-size: .58rem; letter-spacing: .11em; }
+      .stat-sep { height: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-cue { animation: none; }
+      .bg { transform: none; }
+    }
+`,
 })
 export class HeroSectionComponent {
   protected readonly config = inject(APP_CONFIG);
