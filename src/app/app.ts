@@ -49,6 +49,18 @@ import { PageCharacterStageComponent } from './shared/components/page-character-
 
     .page-main { position: relative; isolation: isolate; overflow: clip; }
 
+    .page-main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 82% 16%, rgba(215,184,121,.075), transparent 34%),
+        radial-gradient(ellipse at 8% 54%, rgba(63,91,142,.065), transparent 38%),
+        linear-gradient(90deg, transparent 49.9%, rgba(215,184,121,.025) 50%, transparent 50.1%);
+    }
+
     .page-main > .route-content {
       position: relative;
       z-index: 1;
