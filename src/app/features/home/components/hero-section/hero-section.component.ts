@@ -1,7 +1,9 @@
 import {
   afterNextRender,
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
+  ElementRef,
   DestroyRef,
   PLATFORM_ID,
   inject,
@@ -24,7 +26,7 @@ import { Superhero } from '../../../../core/models/superhero';
   imports: [RouterLink, TrackDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="hero">
+    <section class="hero" #heroRoot>
       <div class="bg" [style.background-image]="'url(' + bg + ')'"></div>
       <div class="bg-fade" aria-hidden="true"></div>
       <div class="grid-overlay" aria-hidden="true"></div>
@@ -341,10 +343,6 @@ import { Superhero } from '../../../../core/models/superhero';
     .character-name { position: absolute; bottom: 12%; color: rgba(244,240,231,.72); font-size: .58rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
     .stage-caption { position: absolute; right: 7%; bottom: 5.5rem; color: rgba(244,240,231,.38); font-size: .52rem; font-weight: 800; letter-spacing: .22em; writing-mode: vertical-rl; }
     @keyframes portrait-arrive { to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
-    @supports (animation-timeline: view()) {
-      .hero-character-stage { animation: stage-drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-      @keyframes stage-drift { to { transform: translate3d(0, 12%, 0) scale(.9); opacity: .45; } }
-    }
     .hero-atmosphere {
       position: absolute; z-index: 0; inset: 0 0 0 42%;
       pointer-events: none; overflow: hidden;
@@ -444,12 +442,16 @@ export class HeroSectionComponent {
   private readonly characters = inject(CharacterService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly cdr = inject(ChangeDetectorRef);
+  private motionCleanup: (() => void) | null = null;
 
   protected readonly bg = this.asset.url('images/hero-bg.jpg');
   protected characterCount: number | null = null;
   protected heroCharacters: Superhero[] = [];
 
   constructor() {
+    this.destroyRef.onDestroy(() => this.motionCleanup?.());
     // Data loads in the browser only (SSR renders the "Scanning…" state).
     afterNextRender(() => {
       if (isPlatformBrowser(this.platformId)) {
@@ -464,10 +466,63 @@ export class HeroSectionComponent {
                 .map((name) => heroes.find((hero) => hero.name === name && !!hero.image))
                 .filter((hero): hero is Superhero => !!hero)
                 .slice(0, 3);
+              this.cdr.markForCheck();
+              requestAnimationFrame(() => void this.initCinematicMotion());
             },
             error: () => undefined,
           });
       }
     });
+  }
+
+  /** GSAP runs only in the browser; context reverts every tween and trigger on destroy. */
+  private async initCinematicMotion(): Promise<void> {
+    if (this.motionCleanup || !this.heroCharacters.length) return;
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+      import('gsap'),
+      import('gsap/ScrollTrigger'),
+    ]);
+    gsap.registerPlugin(ScrollTrigger);
+    const root = this.host.nativeElement;
+    const mm = gsap.matchMedia(root);
+    mm.add(
+      {
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+        desktop: '(min-width: 761px)',
+        mobile: '(max-width: 760px)',
+      },
+      (context) => {
+        const { reduceMotion, desktop } = context.conditions as {
+          reduceMotion: boolean;
+          desktop: boolean;
+          mobile: boolean;
+        };
+        if (reduceMotion) return;
+        const figures = root.querySelectorAll<HTMLElement>('.hero-character');
+        gsap.fromTo(
+          figures,
+          { autoAlpha: 0, yPercent: 12, scale: 0.9, filter: 'blur(8px)' },
+          { autoAlpha: 1, yPercent: 0, scale: 1, filter: 'blur(0px)', duration: 1.35, stagger: 0.18, ease: 'power3.out', overwrite: true },
+        );
+        gsap.to('.hero-character-stage', {
+          yPercent: desktop ? 22 : 9,
+          scale: desktop ? 0.92 : 1.02,
+          autoAlpha: desktop ? 0.62 : 0.34,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root.querySelector('.hero'),
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.1,
+          },
+        });
+        gsap.fromTo(
+          root.querySelectorAll('.hero-content > .kicker, .hero-overline, .hero-title, .hero-sub, .hero-cta, .hero-stats'),
+          { y: 28, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.09, ease: 'power3.out', delay: 0.12 },
+        );
+      },
+    );
+    this.motionCleanup = () => mm.revert();
   }
 }
