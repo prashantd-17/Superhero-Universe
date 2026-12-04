@@ -586,6 +586,8 @@ interface NavLink {
 .search-input::-webkit-search-cancel-button {
   cursor: pointer;
 }
+    .nav { background: rgba(7, 8, 10, .97) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .nav.scrolled { background: rgba(7, 8, 10, .985) !important; }
   `,
 })
 export class NavbarComponent implements AfterViewInit, OnDestroy {
