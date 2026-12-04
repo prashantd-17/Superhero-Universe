@@ -47,7 +47,7 @@ import { PageCharacterStageComponent } from './shared/components/page-character-
       flex-direction: column;
     }
 
-    .page-main { position: relative; isolation: isolate; overflow: clip; }
+    .page-main { position: relative; isolation: isolate; min-width: 0; }
 
     .page-main::before {
       content: '';
