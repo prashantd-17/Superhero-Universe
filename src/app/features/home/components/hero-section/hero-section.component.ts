@@ -256,6 +256,9 @@ import { CinematicHeroSceneComponent } from '../../../../shared/components/cinem
     }
     .hero-content {
       z-index: 2;
+      width: min(58%, 820px);
+      margin-left: max(var(--gutter), calc((100% - min(var(--content-width), 100% - 2 * var(--gutter))) / 2));
+      margin-right: auto;
       padding-block: clamp(3.8rem, 6vh, 5rem) clamp(5rem, 8vh, 6.5rem);
       max-width: 1440px;
     }
@@ -275,9 +278,9 @@ import { CinematicHeroSceneComponent } from '../../../../shared/components/cinem
       background: #d7b879; box-shadow: 0 0 14px rgba(215,184,121,.8);
       animation: signal-pulse 2.2s ease-in-out infinite;
     }
-    .hero-title { max-width: 1000px; margin-bottom: 1.75rem; }
+    .hero-title { max-width: 820px; margin-bottom: 1.75rem; }
     .line-big {
-      font-size: clamp(4.4rem, 10.2vw, 9.7rem);
+      font-size: clamp(4rem, 7.5vw, 7.8rem);
       line-height: .82;
       letter-spacing: -.09em;
       text-shadow: 0 14px 70px rgba(0,0,0,.48);
@@ -291,7 +294,7 @@ import { CinematicHeroSceneComponent } from '../../../../shared/components/cinem
     }
     .line-sm { margin-bottom: .8rem; }
     .hero-sub {
-      max-width: 44ch;
+      max-width: 38ch;
       margin-bottom: 2.25rem;
       color: rgba(244,240,231,.76);
       font-size: clamp(1rem, 1.5vw, 1.18rem);
@@ -362,7 +365,7 @@ import { CinematicHeroSceneComponent } from '../../../../shared/components/cinem
     @keyframes signal-pulse { 50% { opacity: .45; box-shadow: 0 0 4px rgba(215,184,121,.3); } }
     @keyframes orbit-turn { to { rotate: 360deg; } }
     @keyframes core-breathe { 50% { opacity: .45; transform: translate(-50%,-50%) scale(1.18); } }
-    @media (max-width: 700px) {
+    @media (max-width: 760px) {
       .hero { min-height: min(88svh, 720px); align-items: flex-end; }
       .hero-atmosphere { inset: 0; opacity: .45; }
       .orbit { left: 72%; width: 85vw; }
@@ -377,7 +380,7 @@ import { CinematicHeroSceneComponent } from '../../../../shared/components/cinem
           linear-gradient(90deg, rgba(9,10,12,.35), transparent);
       }
       .grid-overlay { opacity: .1; }
-      .hero-content { padding-block: 3.25rem 4.25rem; }
+      .hero-content { width: min(100% - 2 * var(--gutter), 100%); margin-inline: auto; padding-block: 3.25rem 4.25rem; }
       .hero-cta { display: grid; grid-template-columns: 1fr; width: min(100%, 25rem); gap: .7rem; margin-inline: 0; }
       .hero-cta .btn { width: 100%; min-height: 3.25rem; justify-content: center; text-align: center; }
       .line-big { font-size: clamp(3.1rem, 15vw, 5.4rem); }
