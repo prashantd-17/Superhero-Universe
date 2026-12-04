@@ -43,119 +43,56 @@ import { ImageTone, SmartImageComponent } from '../smart-image/smart-image.compo
     }
   `,
   styles: `
-    :host {
-      display: block;
-    }
-
+    :host { display: block; min-width: 0; }
     .card {
       display: block;
       height: 100%;
-      border: 1px solid var(--panel-border);
-      border-radius: 14px;
+      border: 1px solid rgba(235,230,219,.13);
+      border-radius: 5px;
       overflow: hidden;
-      background: rgba(10, 14, 22, 0.6);
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+      background: #15171a;
+      color: var(--text-0);
+      text-decoration: none;
+      transition: transform 240ms ease, border-color 240ms ease, background 240ms ease;
     }
-
-    .card:hover,
-    .card:focus-visible {
-      transform: translateY(-5px);
-      border-color: var(--card-accent, rgba(56, 225, 255, 0.4));
-      box-shadow: 0 18px 40px -18px var(--card-glow, rgba(56, 225, 255, 0.45));
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(213,180,119,.58);
+      background: #1a1c20;
+      box-shadow: 0 16px 34px -24px rgba(0,0,0,.9);
     }
-
-    .card:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    :host(.u-marvel) .card:hover,
-    :host(.u-marvel) .card:focus-visible {
-      --card-accent: rgba(255, 61, 78, 0.5);
-      --card-glow: rgba(255, 61, 78, 0.4);
-    }
-
-    :host(.u-dc) .card:hover,
-    :host(.u-dc) .card:focus-visible {
-      --card-accent: rgba(47, 124, 255, 0.5);
-      --card-glow: rgba(47, 124, 255, 0.4);
-    }
-
-    :host(.u-other) .card:hover,
-    :host(.u-other) .card:focus-visible {
-      --card-accent: rgba(148, 163, 184, 0.45);
-      --card-glow: rgba(148, 163, 184, 0.25);
-    }
-
-    .media {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      overflow: hidden;
-    }
-
+    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    :host(.u-marvel) .card:hover, :host(.u-marvel) .card:focus-visible { border-color: rgba(228,71,67,.72); }
+    :host(.u-dc) .card:hover, :host(.u-dc) .card:focus-visible { border-color: rgba(77,121,200,.72); }
+    .media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #202329; }
+    .media app-smart-image { transition: transform 500ms cubic-bezier(.2,.7,.2,1); }
+    .card:hover .media app-smart-image { transform: scale(1.035); }
     .media-shade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(4, 6, 11, 0.85) 100%);
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(8,9,11,.78) 100%);
       pointer-events: none;
     }
-
     .view-hint {
-      position: absolute;
-      right: 0.7rem;
-      bottom: 0.6rem;
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      opacity: 0;
-      transform: translateY(4px);
-      transition:
-        opacity 0.25s ease,
-        transform 0.25s ease;
+      position: absolute; right: .8rem; bottom: .7rem;
+      color: #e5c995; font-family: var(--font-body); font-size: .62rem;
+      font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+      opacity: 0; transform: translateY(4px);
+      transition: opacity 220ms ease, transform 220ms ease;
     }
-
-    .card:hover .view-hint,
-    .card:focus-visible .view-hint {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (hover: none) {
-      .view-hint {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    .body {
-      padding: 0.85rem 0.95rem 1rem;
-    }
-
+    .card:hover .view-hint, .card:focus-visible .view-hint { opacity: 1; transform: none; }
+    @media (hover: none) { .view-hint { opacity: 1; transform: none; } }
+    .body { padding: .9rem .95rem 1rem; }
     .name {
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 1.12rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      line-height: 1.2;
-      margin: 0 0 0.5rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: #f4f1eb; font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(.95rem, 1.2vw, 1.1rem); letter-spacing: -.025em;
+      text-transform: uppercase; line-height: 1.2; margin: 0 0 .65rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
+    .meta { display: flex; flex-wrap: wrap; gap: .35rem; }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .media app-smart-image { transition: none; }
     }
-  `,
+`,
 })
 export class CharacterCardComponent {
   @Input() hero: Superhero | null = null;
