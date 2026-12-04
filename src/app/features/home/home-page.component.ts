@@ -276,7 +276,7 @@ import { HOME_CONTENT } from './home-content';
       color: var(--text-1);
       background: rgba(148, 163, 184, 0.06);
       border: 1px dashed var(--panel-border);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 1.4rem 1.2rem;
       line-height: 1.6;
     }
@@ -312,24 +312,24 @@ import { HOME_CONTENT } from './home-content';
     }
 
     .content-tile {
-      --tile-accent: #38e1ff;
+      --tile-accent: #d5b477;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
       padding: 1.1rem 1.1rem 1.2rem;
       border: 1px solid var(--panel-border);
       border-left: 2px solid var(--tile-accent);
-      border-radius: 12px;
-      background: rgba(10, 14, 22, 0.5);
+      border-radius: 4px;
+      background: rgba(25, 28, 32, 0.55);
       text-decoration: none;
       color: var(--text-0);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .content-tile.accent-marvel { --tile-accent: #ff3d4e; }
-    .content-tile.accent-dc { --tile-accent: #2f7cff; }
-    .content-tile.accent-cosmic { --tile-accent: #a855f7; }
-    .content-tile.accent-accent { --tile-accent: #38e1ff; }
+    .content-tile.accent-marvel { --tile-accent: #e44743; }
+    .content-tile.accent-dc { --tile-accent: #4d79c8; }
+    .content-tile.accent-cosmic { --tile-accent: #b7a58a; }
+    .content-tile.accent-accent { --tile-accent: #d5b477; }
 
     .content-tile:hover {
       transform: translateY(-3px);
@@ -367,10 +367,10 @@ import { HOME_CONTENT } from './home-content';
       gap: 1.4rem;
       padding: 2.2rem 1.4rem;
       border: 1px solid var(--panel-border);
-      border-radius: 16px;
+      border-radius: 6px;
       background:
-        radial-gradient(80% 100% at 50% 0%, rgba(168, 85, 247, 0.12), transparent 60%),
-        rgba(10, 14, 22, 0.55);
+        radial-gradient(80% 100% at 50% 0%, rgba(213, 180, 119, 0.08), transparent 60%),
+        rgba(25, 28, 32, 0.55);
       text-decoration: none;
       color: var(--text-0);
       overflow: hidden;
@@ -378,8 +378,8 @@ import { HOME_CONTENT } from './home-content';
     }
 
     .battle-teaser:hover {
-      border-color: rgba(168, 85, 247, 0.5);
-      box-shadow: 0 24px 50px -24px rgba(168, 85, 247, 0.5);
+      border-color: rgba(213, 180, 119, 0.28);
+      box-shadow: 0 24px 50px -24px rgba(213, 180, 119, 0.28);
     }
 
     .battle-teaser::before,
@@ -438,13 +438,13 @@ import { HOME_CONTENT } from './home-content';
       font-size: 1.1rem;
       letter-spacing: 0.2em;
       color: var(--accent);
-      border: 1px solid rgba(56, 225, 255, 0.4);
+      border: 1px solid rgba(213, 180, 119, 0.45);
       border-radius: 50%;
       width: 58px;
       height: 58px;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 24px rgba(56, 225, 255, 0.25);
+      box-shadow: 0 0 24px rgba(213, 180, 119, 0.10);
     }
 
     .teaser-cta {
