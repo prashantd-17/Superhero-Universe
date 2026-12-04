@@ -267,7 +267,7 @@ import { Superhero } from '../../../../core/models/superhero';
     }
     .hero-content {
       z-index: 2;
-      padding-block: clamp(5.5rem, 8vh, 7rem) clamp(5.5rem, 8vh, 7rem);
+      padding-block: clamp(3.8rem, 6vh, 5rem) clamp(5rem, 8vh, 6.5rem);
       max-width: 1440px;
     }
     .hero-overline {
@@ -398,7 +398,7 @@ import { Superhero } from '../../../../core/models/superhero';
     @keyframes orbit-turn { to { rotate: 360deg; } }
     @keyframes core-breathe { 50% { opacity: .45; transform: translate(-50%,-50%) scale(1.18); } }
     @media (max-width: 700px) {
-      .hero { min-height: min(92svh, 760px); align-items: flex-end; }
+      .hero { min-height: min(88svh, 720px); align-items: flex-end; }
       .hero-atmosphere { inset: 0; opacity: .45; }
       .orbit { left: 72%; width: 85vw; }
       .orbit-two { width: 110vw; }
@@ -412,7 +412,7 @@ import { Superhero } from '../../../../core/models/superhero';
           linear-gradient(90deg, rgba(9,10,12,.35), transparent);
       }
       .grid-overlay { opacity: .1; }
-      .hero-content { padding-block: 6.5rem 5rem; }
+      .hero-content { padding-block: 3.25rem 4.25rem; }
       .hero-cta { display: grid; grid-template-columns: 1fr; width: min(100%, 25rem); gap: .7rem; margin-inline: 0; }
       .hero-cta .btn { width: 100%; min-height: 3.25rem; justify-content: center; text-align: center; }
       .hero-character-stage { inset: 0; opacity: .34; mask-image: linear-gradient(180deg, black, transparent 78%); }
